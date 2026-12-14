@@ -1,455 +1,1270 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Raees Fragrance admin</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141012);--panel:light-dark(#faf7f5,#1d171a);--ink:light-dark(#1b1517,#f2ecee);--mut:light-dark(#6c6064,#a99ca1);--line:light-dark(#e8e1e3,#352b2f);--oud:light-dark(#5b2333,#3a1621);--oud2:light-dark(#7a3346,#5b2333);--acc:light-dark(#0b6e75,#4fc1c8);--ok:light-dark(#1d7a4a,#5fcf8f);--warn:light-dark(#a35d00,#f0a845);--bad:light-dark(#b3261e,#ff7a70);--serif:"Libre Caslon Text",Georgia,serif;--sans:Inter,system-ui,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);overflow-x:clip}
-h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0}
-button,input,select,textarea{font:inherit;color:inherit}
-.scroll{overflow-x:auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Raees Fragrance admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#ffffff, #141012);
+      --panel: light-dark(#faf7f5, #1d171a);
+      --ink: light-dark(#1b1517, #f2ecee);
+      --mut: light-dark(#6c6064, #a99ca1);
+      --line: light-dark(#e8e1e3, #352b2f);
+      --oud: light-dark(#5b2333, #3a1621);
+      --oud2: light-dark(#7a3346, #5b2333);
+      --acc: light-dark(#0b6e75, #4fc1c8);
+      --ok: light-dark(#1d7a4a, #5fcf8f);
+      --warn: light-dark(#a35d00, #f0a845);
+      --bad: light-dark(#b3261e, #ff7a70);
+      --serif: "Libre Caslon Text", Georgia, serif;
+      --sans: Inter, system-ui, sans-serif
+    }
+
+    :root[data-theme=light] {
+      color-scheme: light
+    }
+
+    :root[data-theme=dark] {
+      color-scheme: dark
+    }
+
+    * {
+      box-sizing: border-box;
+      min-width: 0
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.5 var(--sans);
+      overflow-x: clip
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      line-height: 1.1;
+      margin: 0
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit
+    }
+
+    .scroll {
+      overflow-x: auto
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
 </head>
+
 <body>
-<style>
-.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
-.side{background:var(--oud);color:#f6eef0;padding:20px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
-.brand{font-family:var(--serif);font-size:22px;padding:0 10px 16px;line-height:1.1}
-.brand small{display:block;font-family:var(--sans);font-size:12px;opacity:.75;margin-top:4px}
-.nav a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px;color:inherit;text-decoration:none;min-height:44px}
-.nav a:hover{background:rgba(255,255,255,.08)}
-.nav a.on{background:#f6eef0;color:#5b2333;font-weight:600}
-.nav .ct{font-size:12px;opacity:.8}
-.side .foot{margin-top:auto;font-size:12px;opacity:.75;padding:10px}
-.main{padding:24px clamp(16px,3vw,36px) 60px;max-width:1300px;width:100%}
-.top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:20px}
-.top h1{font-size:clamp(30px,4vw,44px)}
-.top p{margin:6px 0 0;color:var(--mut)}
-.sbanner{background:light-dark(#fff6e5,#2b2210);border:1px solid light-dark(#f1d9a6,#5a4520);color:var(--ink);padding:10px 14px;border-radius:10px;font-size:14px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
-@media(max-width:860px){.app{grid-template-columns:1fr}.side{position:sticky;top:0;height:auto;flex-direction:row;align-items:center;padding:8px;z-index:20;overflow-x:auto}.brand{font-size:17px;padding:0 8px;white-space:nowrap}.brand small,.side .foot{display:none}.brand,.nav{flex:none}.nav{display:flex;gap:2px}.nav a{flex:none;white-space:nowrap;padding:8px 10px}.nav .ct{display:none}}
-</style>
-<div class="app">
-<aside class="side">
-  <div class="brand">Raees<small>Fragrance admin</small></div>
-  <nav class="nav" id="nav">
-    <a href="#overview" data-v="overview">Overview</a>
-    <a href="#orders" data-v="orders">Orders <span class="ct" id="ct-orders"></span></a>
-    <a href="#products" data-v="products">Products <span class="ct" id="ct-products"></span></a>
-    <a href="#inventory" data-v="inventory">Inventory <span class="ct" id="ct-low"></span></a>
-    <a href="#customers" data-v="customers">Customers</a>
-    <a href="#wholesale" data-v="wholesale">Wholesale <span class="ct" id="ct-inq"></span></a>
-    <a href="#settings" data-v="settings">Settings</a>
-  </nav>
-  <div class="foot"><div id="dbstate">Loading data.json…</div><button class="btn sm" id="dl" style="margin-top:8px;background:#f6eef0;color:#5b2333;border:0">Download data.json</button><label class="btn sm" style="margin-top:6px;display:inline-flex;background:transparent;color:inherit;border-color:rgba(255,255,255,.3)">Open a data.json<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
-</aside>
-<main class="main">
+  <style>
+    .app {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      min-height: 100vh
+    }
 
-<style>
-.btn{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 14px;min-height:40px;cursor:pointer;font-weight:500}
-.btn:hover{border-color:var(--mut)}
-a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
-.btn.pri{background:var(--oud2);border-color:var(--oud2);color:#fff}
-.btn.dan{color:var(--bad)}
-.btn.sm{padding:5px 10px;min-height:32px;font-size:13px}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.in,select.in,textarea.in{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 11px;font-size:16px;min-height:42px;width:100%}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
-.bar .in{width:auto;flex:1 1 180px}
-.bar select.in{flex:0 1 180px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-.kpi .l{font-size:13px;color:var(--mut)}
-.kpi .v{font-family:var(--serif);font-size:30px;margin:6px 0 2px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.kpi .c{font-size:13px;font-variant-numeric:tabular-nums}
-.up{color:var(--ok)}.dn{color:var(--bad)}.mu{color:var(--mut)}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
-.card h2{font-size:22px;margin-bottom:4px}
-.card .sub{color:var(--mut);font-size:13px;margin:0 0 12px}
-.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px}
-.g2 .card{margin:0}
-.hb{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;margin:6px 0}
-.hb .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hb .tr{display:block;height:12px;background:var(--panel);border-radius:6px;overflow:hidden}
-.hb .f{display:block;height:100%;background:var(--oud2);border-radius:6px}
-.hb .n{font-variant-numeric:tabular-nums;text-align:right}
-.chart{position:relative}
-.chart svg{display:block;width:100%}
-.chart text{font-size:12px;fill:var(--mut)}
-.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.15);border-radius:8px;padding:6px 10px;font-size:13px;white-space:nowrap;z-index:5}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
-th{font-weight:600;font-size:12px;color:var(--mut);background:var(--panel)}
-td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
-tbody tr.ck{cursor:pointer}
-tbody tr.ck:hover{background:var(--panel)}
-.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:500;border:1px solid var(--line);white-space:nowrap}
-.p-Pending{background:light-dark(#fff3dc,#3a2c10);color:var(--warn)}
-.p-Paid{background:light-dark(#e3f1f2,#123236);color:var(--acc)}
-.p-Shipped{background:light-dark(#ece6f6,#2a2240);color:light-dark(#5b3fa0,#b9a3f0)}
-.p-Delivered{background:light-dark(#e2f3e9,#12301f);color:var(--ok)}
-.p-Refunded,.p-Cancelled{background:light-dark(#fde7e5,#3a1614);color:var(--bad)}
-.tag{font-size:11px;color:var(--mut);border:1px dashed var(--line);border-radius:4px;padding:0 5px;margin-left:6px}
-.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:13px;color:var(--mut)}
-.empty{padding:30px;text-align:center;color:var(--mut)}
-.view[hidden]{display:none}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
-</style>
+    .side {
+      background: var(--oud);
+      color: #f6eef0;
+      padding: 20px 12px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
 
-<section class="view" id="v-overview">
-  <div class="top"><div><h1 id="ov-title">Sales overview</h1><p id="ov-lede"></p></div>
-    <select class="in" id="period" aria-label="Period" style="width:auto"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option></select></div>
-  <div class="kpis" id="ov-kpis"></div>
-  <div class="card"><h2>Revenue</h2><p class="sub" id="rev-sub">Daily revenue from paid, shipped and delivered orders</p><div class="chart" id="rev-chart" style="min-height:240px"></div></div>
-  <div class="g2">
-    <div class="card"><h2>Top products</h2><p class="sub">By revenue in the period</p><div id="ov-top"></div></div>
-    <div class="card"><h2>Revenue by channel</h2><p class="sub">Online store, wholesale and sample kits</p><div id="ov-ch"></div></div>
-    <div class="card"><h2>Sales by country</h2><p class="sub">Revenue in the period</p><div id="ov-cty"></div></div>
-    <div class="card"><h2>Orders by status</h2><p class="sub">All orders placed in the period</p><div id="ov-st"></div></div>
+    .brand {
+      font-family: var(--serif);
+      font-size: 22px;
+      padding: 0 10px 16px;
+      line-height: 1.1
+    }
+
+    .brand small {
+      display: block;
+      font-family: var(--sans);
+      font-size: 12px;
+      opacity: .75;
+      margin-top: 4px
+    }
+
+    .nav a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: inherit;
+      text-decoration: none;
+      min-height: 44px
+    }
+
+    .nav a:hover {
+      background: rgba(255, 255, 255, .08)
+    }
+
+    .nav a.on {
+      background: #f6eef0;
+      color: #5b2333;
+      font-weight: 600
+    }
+
+    .nav .ct {
+      font-size: 12px;
+      opacity: .8
+    }
+
+    .side .foot {
+      margin-top: auto;
+      font-size: 12px;
+      opacity: .75;
+      padding: 10px
+    }
+
+    .main {
+      padding: 24px clamp(16px, 3vw, 36px) 60px;
+      max-width: 1300px;
+      width: 100%
+    }
+
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 20px
+    }
+
+    .top h1 {
+      font-size: clamp(30px, 4vw, 44px)
+    }
+
+    .top p {
+      margin: 6px 0 0;
+      color: var(--mut)
+    }
+
+    .sbanner {
+      background: light-dark(#fff6e5, #2b2210);
+      border: 1px solid light-dark(#f1d9a6, #5a4520);
+      color: var(--ink);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    @media(max-width:860px) {
+      .app {
+        grid-template-columns: 1fr
+      }
+
+      .side {
+        position: sticky;
+        top: 0;
+        height: auto;
+        flex-direction: row;
+        align-items: center;
+        padding: 8px;
+        z-index: 20;
+        overflow-x: auto
+      }
+
+      .brand {
+        font-size: 17px;
+        padding: 0 8px;
+        white-space: nowrap
+      }
+
+      .brand small,
+      .side .foot {
+        display: none
+      }
+
+      .brand,
+      .nav {
+        flex: none
+      }
+
+      .nav {
+        display: flex;
+        gap: 2px
+      }
+
+      .nav a {
+        flex: none;
+        white-space: nowrap;
+        padding: 8px 10px
+      }
+
+      .nav .ct {
+        display: none
+      }
+    }
+  </style>
+  <div class="app">
+    <aside class="side">
+      <div class="brand">Raees<small>Fragrance admin</small></div>
+      <nav class="nav" id="nav">
+        <a href="#overview" data-v="overview">Overview</a>
+        <a href="#orders" data-v="orders">Orders <span class="ct" id="ct-orders"></span></a>
+        <a href="#products" data-v="products">Products <span class="ct" id="ct-products"></span></a>
+        <a href="#inventory" data-v="inventory">Inventory <span class="ct" id="ct-low"></span></a>
+        <a href="#customers" data-v="customers">Customers</a>
+        <a href="#wholesale" data-v="wholesale">Wholesale <span class="ct" id="ct-inq"></span></a>
+        <a href="#settings" data-v="settings">Settings</a>
+      </nav>
+      <!-- <div class="foot">
+        <div id="dbstate">Loading data.json…</div><button class="btn sm" id="dl"
+          style="margin-top:8px;background:#f6eef0;color:#5b2333;border:0">Download data.json</button><label
+          class="btn sm"
+          style="margin-top:6px;display:inline-flex;background:transparent;color:inherit;border-color:rgba(255,255,255,.3)">Open
+          a data.json<input type="file" id="imp" accept=".json,application/json" hidden></label>
+      </div> -->
+    </aside>
+    <main class="main">
+
+      <style>
+        .btn {
+          border: 1px solid var(--line);
+          background: var(--bg);
+          border-radius: 8px;
+          padding: 9px 14px;
+          min-height: 40px;
+          cursor: pointer;
+          font-weight: 500
+        }
+
+        .btn:hover {
+          border-color: var(--mut)
+        }
+
+        a.btn {
+          text-decoration: none;
+          color: inherit;
+          display: inline-flex;
+          align-items: center
+        }
+
+        .btn.pri {
+          background: var(--oud2);
+          border-color: var(--oud2);
+          color: #fff
+        }
+
+        .btn.dan {
+          color: var(--bad)
+        }
+
+        .btn.sm {
+          padding: 5px 10px;
+          min-height: 32px;
+          font-size: 13px
+        }
+
+        .btn:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible,
+        a:focus-visible {
+          outline: 2px solid var(--acc);
+          outline-offset: 2px
+        }
+
+        .in,
+        select.in,
+        textarea.in {
+          border: 1px solid var(--line);
+          background: var(--bg);
+          border-radius: 8px;
+          padding: 9px 11px;
+          font-size: 16px;
+          min-height: 42px;
+          width: 100%
+        }
+
+        .bar {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          align-items: center;
+          margin-bottom: 14px
+        }
+
+        .bar .in {
+          width: auto;
+          flex: 1 1 180px
+        }
+
+        .bar select.in {
+          flex: 0 1 180px
+        }
+
+        .kpis {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+          gap: 12px;
+          margin-bottom: 18px
+        }
+
+        .kpi {
+          background: var(--panel);
+          border: 1px solid var(--line);
+          border-radius: 12px;
+          padding: 16px
+        }
+
+        .kpi .l {
+          font-size: 13px;
+          color: var(--mut)
+        }
+
+        .kpi .v {
+          font-family: var(--serif);
+          font-size: 30px;
+          margin: 6px 0 2px;
+          font-variant-numeric: tabular-nums;
+          white-space: nowrap
+        }
+
+        .kpi .c {
+          font-size: 13px;
+          font-variant-numeric: tabular-nums
+        }
+
+        .up {
+          color: var(--ok)
+        }
+
+        .dn {
+          color: var(--bad)
+        }
+
+        .mu {
+          color: var(--mut)
+        }
+
+        .card {
+          background: var(--bg);
+          border: 1px solid var(--line);
+          border-radius: 12px;
+          padding: 18px;
+          margin-bottom: 14px
+        }
+
+        .card h2 {
+          font-size: 22px;
+          margin-bottom: 4px
+        }
+
+        .card .sub {
+          color: var(--mut);
+          font-size: 13px;
+          margin: 0 0 12px
+        }
+
+        .g2 {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+          gap: 14px
+        }
+
+        .g2 .card {
+          margin: 0
+        }
+
+        .hb {
+          display: grid;
+          grid-template-columns: minmax(0, 38%) minmax(0, 1fr) auto;
+          gap: 8px;
+          align-items: center;
+          font-size: 13px;
+          margin: 6px 0
+        }
+
+        .hb .t {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap
+        }
+
+        .hb .tr {
+          display: block;
+          height: 12px;
+          background: var(--panel);
+          border-radius: 6px;
+          overflow: hidden
+        }
+
+        .hb .f {
+          display: block;
+          height: 100%;
+          background: var(--oud2);
+          border-radius: 6px
+        }
+
+        .hb .n {
+          font-variant-numeric: tabular-nums;
+          text-align: right
+        }
+
+        .chart {
+          position: relative
+        }
+
+        .chart svg {
+          display: block;
+          width: 100%
+        }
+
+        .chart text {
+          font-size: 12px;
+          fill: var(--mut)
+        }
+
+        .tip {
+          position: absolute;
+          pointer-events: none;
+          background: var(--bg);
+          border: 1px solid var(--line);
+          box-shadow: 0 6px 20px rgba(0, 0, 0, .15);
+          border-radius: 8px;
+          padding: 6px 10px;
+          font-size: 13px;
+          white-space: nowrap;
+          z-index: 5
+        }
+
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          font-size: 14px
+        }
+
+        th,
+        td {
+          text-align: left;
+          padding: 10px;
+          border-bottom: 1px solid var(--line);
+          vertical-align: middle
+        }
+
+        th {
+          font-weight: 600;
+          font-size: 12px;
+          color: var(--mut);
+          background: var(--panel)
+        }
+
+        td.r,
+        th.r {
+          text-align: right;
+          font-variant-numeric: tabular-nums
+        }
+
+        tbody tr.ck {
+          cursor: pointer
+        }
+
+        tbody tr.ck:hover {
+          background: var(--panel)
+        }
+
+        .pill {
+          display: inline-block;
+          padding: 2px 9px;
+          border-radius: 99px;
+          font-size: 12px;
+          font-weight: 500;
+          border: 1px solid var(--line);
+          white-space: nowrap
+        }
+
+        .p-Pending {
+          background: light-dark(#fff3dc, #3a2c10);
+          color: var(--warn)
+        }
+
+        .p-Paid {
+          background: light-dark(#e3f1f2, #123236);
+          color: var(--acc)
+        }
+
+        .p-Shipped {
+          background: light-dark(#ece6f6, #2a2240);
+          color: light-dark(#5b3fa0, #b9a3f0)
+        }
+
+        .p-Delivered {
+          background: light-dark(#e2f3e9, #12301f);
+          color: var(--ok)
+        }
+
+        .p-Refunded,
+        .p-Cancelled {
+          background: light-dark(#fde7e5, #3a1614);
+          color: var(--bad)
+        }
+
+        .tag {
+          font-size: 11px;
+          color: var(--mut);
+          border: 1px dashed var(--line);
+          border-radius: 4px;
+          padding: 0 5px;
+          margin-left: 6px
+        }
+
+        .pager {
+          display: flex;
+          gap: 8px;
+          align-items: center;
+          justify-content: flex-end;
+          margin-top: 10px;
+          font-size: 13px;
+          color: var(--mut)
+        }
+
+        .empty {
+          padding: 30px;
+          text-align: center;
+          color: var(--mut)
+        }
+
+        .view[hidden] {
+          display: none
+        }
+
+        @media(max-width:600px) {
+          table {
+            font-size: 13px
+          }
+
+          .stack thead {
+            display: none
+          }
+
+          .stack tr {
+            display: grid;
+            padding-block: 10px;
+            border-bottom: 1px solid var(--line)
+          }
+
+          .stack td {
+            display: flow-root;
+            border: 0;
+            padding: 3px 0;
+            padding-inline-start: 8em;
+            text-align: start
+          }
+
+          .stack td::before {
+            content: attr(data-l);
+            float: inline-start;
+            width: 7.5em;
+            margin-inline-start: -8em;
+            white-space: normal;
+            color: var(--mut)
+          }
+
+          .stack td:empty {
+            display: none
+          }
+        }
+      </style>
+
+      <section class="view" id="v-overview">
+        <div class="top">
+          <div>
+            <h1 id="ov-title">Sales overview</h1>
+            <p id="ov-lede"></p>
+          </div>
+          <select class="in" id="period" aria-label="Period" style="width:auto">
+            <option value="7">Last 7 days</option>
+            <option value="30" selected>Last 30 days</option>
+            <option value="90">Last 90 days</option>
+            <option value="365">Last 12 months</option>
+          </select>
+        </div>
+        <div class="kpis" id="ov-kpis"></div>
+        <div class="card">
+          <h2>Revenue</h2>
+          <p class="sub" id="rev-sub">Daily revenue from paid, shipped and delivered orders</p>
+          <div class="chart" id="rev-chart" style="min-height:240px"></div>
+        </div>
+        <div class="g2">
+          <div class="card">
+            <h2>Top products</h2>
+            <p class="sub">By revenue in the period</p>
+            <div id="ov-top"></div>
+          </div>
+          <div class="card">
+            <h2>Revenue by channel</h2>
+            <p class="sub">Online store, wholesale and sample kits</p>
+            <div id="ov-ch"></div>
+          </div>
+          <div class="card">
+            <h2>Sales by country</h2>
+            <p class="sub">Revenue in the period</p>
+            <div id="ov-cty"></div>
+          </div>
+          <div class="card">
+            <h2>Orders by status</h2>
+            <p class="sub">All orders placed in the period</p>
+            <div id="ov-st"></div>
+          </div>
+        </div>
+        <div class="g2" style="margin-top:14px">
+          <div class="card">
+            <h2>Needs attention</h2>
+            <p class="sub">Orders to ship and stock to reorder</p>
+            <div id="ov-todo"></div>
+          </div>
+          <div class="card">
+            <h2>Recent orders</h2>
+            <p class="sub">Latest 6</p>
+            <div id="ov-recent" class="scroll"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="v-orders" hidden>
+        <div class="top">
+          <div>
+            <h1>Orders</h1>
+            <p id="or-lede"></p>
+          </div><button class="btn pri" id="newOrder">New order</button>
+        </div>
+        <div class="bar"><input class="in" id="or-q" type="search"
+            placeholder="Search order #, customer, email, product" aria-label="Search orders">
+          <select class="in" id="or-st" aria-label="Status">
+            <option value="">All statuses</option>
+          </select>
+          <select class="in" id="or-ch" aria-label="Channel">
+            <option value="">All channels</option>
+            <option>Online store</option>
+            <option>Wholesale</option>
+            <option>Sample kit</option>
+          </select>
+          <button class="btn sm" id="or-csv">Copy as CSV</button>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <div class="scroll">
+            <table class="stack">
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>Channel</th>
+                  <th>Items</th>
+                  <th>Status</th>
+                  <th class="r">Total</th>
+                </tr>
+              </thead>
+              <tbody id="or-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="pager" id="or-pager"></div>
+      </section>
+
+      <section class="view" id="v-products" hidden>
+        <div class="top">
+          <div>
+            <h1>Products</h1>
+            <p id="pr-lede"></p>
+          </div><button class="btn pri" id="newProd">Add product</button>
+        </div>
+        <div class="bar"><input class="in" id="pr-q" type="search" placeholder="Search name or brand"
+            aria-label="Search products">
+          <select class="in" id="pr-seg" aria-label="Kind of house">
+            <option value="">All kinds</option>
+          </select>
+          <select class="in" id="pr-st" aria-label="Status">
+            <option value="">Active and draft</option>
+            <option value="active">Active</option>
+            <option value="draft">Draft</option>
+            <option value="priced">Has a price</option>
+            <option value="unpriced">No price yet</option>
+            <option value="dup">Possible duplicates</option>
+            <option value="deleted">Deleted</option>
+          </select>
+          <button class="btn sm dan" id="pr-bulk" hidden>Delete selected</button>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <div class="scroll">
+            <table class="stack">
+              <thead>
+                <tr>
+                  <th style="width:36px"><input type="checkbox" id="pr-all" aria-label="Select all on page"></th>
+                  <th>Product</th>
+                  <th>Brand</th>
+                  <th>Kind</th>
+                  <th class="r">From</th>
+                  <th class="r">Stock</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="pr-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="pager" id="pr-pager"></div>
+      </section>
+
+      <section class="view" id="v-inventory" hidden>
+        <div class="top">
+          <div>
+            <h1>Inventory</h1>
+            <p>Stock is tracked in kilograms of oil for every product you give a stock level.</p>
+          </div>
+        </div>
+        <div class="kpis" id="in-kpis"></div>
+        <div class="bar"><input class="in" id="in-q" type="search" placeholder="Search tracked products"
+            aria-label="Search inventory"><select class="in" id="in-f" aria-label="Filter">
+            <option value="">All tracked</option>
+            <option value="low">Low stock</option>
+            <option value="out">Out of stock</option>
+          </select></div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <div class="scroll">
+            <table class="stack">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th class="r">In stock</th>
+                  <th class="r">Sold, 30 days</th>
+                  <th class="r">Days left</th>
+                  <th class="r">Value</th>
+                  <th>Adjust</th>
+                </tr>
+              </thead>
+              <tbody id="in-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="pager" id="in-pager"></div>
+      </section>
+
+      <section class="view" id="v-customers" hidden>
+        <div class="top">
+          <div>
+            <h1>Customers</h1>
+            <p id="cu-lede"></p>
+          </div><button class="btn pri" id="newCust">Add customer</button>
+        </div>
+        <div class="bar"><input class="in" id="cu-q" type="search" placeholder="Search name, email, country"
+            aria-label="Search customers"><select class="in" id="cu-t" aria-label="Type">
+            <option value="">Retail and wholesale</option>
+            <option>Retail</option>
+            <option>Wholesale</option>
+          </select></div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <div class="scroll">
+            <table class="stack">
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Country</th>
+                  <th>Type</th>
+                  <th class="r">Orders</th>
+                  <th class="r">Spent</th>
+                  <th>Last order</th>
+                </tr>
+              </thead>
+              <tbody id="cu-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="pager" id="cu-pager"></div>
+      </section>
+
+      <style>
+        .pipe {
+          display: grid;
+          grid-template-columns: repeat(5, minmax(200px, 1fr));
+          gap: 10px;
+          overflow-x: auto;
+          padding-bottom: 6px
+        }
+
+        .col {
+          background: var(--panel);
+          border: 1px solid var(--line);
+          border-radius: 12px;
+          padding: 10px;
+          min-height: 200px
+        }
+
+        .col h3 {
+          font-family: var(--sans);
+          font-size: 14px;
+          font-weight: 600;
+          display: flex;
+          justify-content: space-between;
+          margin: 2px 4px 10px
+        }
+
+        .lead {
+          background: var(--bg);
+          border: 1px solid var(--line);
+          border-radius: 10px;
+          padding: 10px;
+          margin-bottom: 8px;
+          cursor: pointer;
+          font-size: 13px
+        }
+
+        .lead b {
+          display: block;
+          font-size: 14px
+        }
+
+        .lead .m {
+          color: var(--mut)
+        }
+      </style>
+      <section class="view" id="v-wholesale" hidden>
+        <div class="top">
+          <div>
+            <h1>Wholesale and private label</h1>
+            <p id="wh-lede"></p>
+          </div><button class="btn pri" id="newInq">Add inquiry</button>
+        </div>
+        <div class="kpis" id="wh-kpis"></div>
+        <div class="pipe" id="pipe"></div>
+      </section>
+
+      <section class="view" id="v-settings" hidden>
+        <div class="top">
+          <div>
+            <h1>Settings</h1>
+            <!-- <p>Changes stay in this browser tab until you click Download data.json.</p> -->
+          </div>
+        </div>
+        <div class="card">
+          <h2>Stock alerts</h2>
+          <p class="sub">A product is low on stock at or below this many kilograms.</p>
+          <div class="bar"><input class="in" id="set-low" type="number" min="0" step="0.1" style="max-width:160px"
+              aria-label="Low stock threshold, kg"><span class="mu">kg</span><button class="btn"
+              id="set-save">Save</button></div>
+        </div>
+        <div class="card">
+          <h2>Export</h2>
+          <p class="sub">Copies the data as CSV, ready to paste into a spreadsheet.</p>
+          <div class="bar"><button class="btn" data-exp="orders">Copy orders</button><button class="btn"
+              data-exp="products">Copy products</button><button class="btn" data-exp="customers">Copy
+              customers</button><button class="btn" data-exp="inquiries">Copy inquiries</button></div>
+        </div>
+        <div class="card">
+          <h2>About this data</h2>
+          <p class="sub">The catalogue of 1,427 products was read from raeesfragrance.com on 14 Dec 2026. Prices came
+            across for 75 of them; set the rest from each product's edit screen. This app does not change the live
+            Shopify store: products you add or delete here stay here.</p>
+        </div>
+      </section>
+    </main>
   </div>
-  <div class="g2" style="margin-top:14px">
-    <div class="card"><h2>Needs attention</h2><p class="sub">Orders to ship and stock to reorder</p><div id="ov-todo"></div></div>
-    <div class="card"><h2>Recent orders</h2><p class="sub">Latest 6</p><div id="ov-recent" class="scroll"></div></div>
+
+  <style>
+    .ov {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 10, 14, .45);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 4vh 12px;
+      z-index: 50;
+      overflow: auto
+    }
+
+    .ov[hidden] {
+      display: none
+    }
+
+    .dlg {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      width: min(760px, 100%);
+      padding: 22px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .3)
+    }
+
+    .dlg h2 {
+      font-size: 26px;
+      margin-bottom: 14px
+    }
+
+    .fg {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+      gap: 12px;
+      margin-bottom: 12px
+    }
+
+    .fg label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13px;
+      color: var(--mut)
+    }
+
+    .acts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 16px
+    }
+
+    .acts .grow {
+      margin-right: auto
+    }
+
+    .li {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 1.2fr) 70px 90px 36px;
+      gap: 6px;
+      margin-bottom: 6px;
+      align-items: center
+    }
+
+    @media(max-width:600px) {
+      .li {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .li .in:first-child {
+        grid-column: 1/-1
+      }
+    }
+
+    .tot {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: end;
+      gap: 4px 18px;
+      font-variant-numeric: tabular-nums;
+      margin-top: 10px
+    }
+
+    .tot b {
+      font-size: 18px
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 10px;
+      z-index: 60;
+      font-size: 14px
+    }
+
+    .toast[hidden] {
+      display: none
+    }
+  </style>
+  <div class="ov" id="ov" hidden>
+    <div class="dlg" id="dlg" role="dialog" aria-modal="true"></div>
   </div>
-</section>
+  <div class="toast" id="toast" hidden></div>
+  <datalist id="prodlist"></datalist>
 
-<section class="view" id="v-orders" hidden>
-  <div class="top"><div><h1>Orders</h1><p id="or-lede"></p></div><button class="btn pri" id="newOrder">New order</button></div>
-  <div class="bar"><input class="in" id="or-q" type="search" placeholder="Search order #, customer, email, product" aria-label="Search orders">
-    <select class="in" id="or-st" aria-label="Status"><option value="">All statuses</option></select>
-    <select class="in" id="or-ch" aria-label="Channel"><option value="">All channels</option><option>Online store</option><option>Wholesale</option><option>Sample kit</option></select>
-    <button class="btn sm" id="or-csv">Copy as CSV</button></div>
-  <div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="stack"><thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Channel</th><th>Items</th><th>Status</th><th class="r">Total</th></tr></thead><tbody id="or-body"></tbody></table></div></div>
-  <div class="pager" id="or-pager"></div>
-</section>
+  <script>
+    {
+      const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+      const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const money = (v) => '$' + Math.round(+v || 0).toLocaleString('en-US');
+      const money2 = (v) => '$' + (+v || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+      const num = (v) => (+v || 0).toLocaleString('en-US', { maximumFractionDigits: 1 });
+      const pad = (n) => String(n).padStart(2, '0');
+      const ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      const parseD = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+      const addDays = (s, n) => { const d = parseD(s); d.setDate(d.getDate() + n); return ymd(d); };
+      const fmtD = (s) => parseD(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      const SIZES = ['100 g', '250 g', '500 g', '1 kg', '5 kg'];
+      const KG = { '100 g': .1, '250 g': .25, '500 g': .5, '1 kg': 1, '5 kg': 5 };
+      const RATIO = [1, 94 / 41, 172 / 41, 312 / 41, 1560 / 41];
+      const STATUSES = ['Pending', 'Paid', 'Shipped', 'Delivered', 'Refunded', 'Cancelled'];
+      const COUNTED = new Set(['Paid', 'Shipped', 'Delivered']);
+      const STAGES = ['New', 'Contacted', 'Quoted', 'Won', 'Lost'];
+      const SEGS = ['Designer', 'Middle Eastern', 'Niche', 'Single note & accord', 'Mass & Body', 'Celebrity & Mass', 'RAEES house', 'Sample kit'];
 
-<section class="view" id="v-products" hidden>
-  <div class="top"><div><h1>Products</h1><p id="pr-lede"></p></div><button class="btn pri" id="newProd">Add product</button></div>
-  <div class="bar"><input class="in" id="pr-q" type="search" placeholder="Search name or brand" aria-label="Search products">
-    <select class="in" id="pr-seg" aria-label="Kind of house"><option value="">All kinds</option></select>
-    <select class="in" id="pr-st" aria-label="Status"><option value="">Active and draft</option><option value="active">Active</option><option value="draft">Draft</option><option value="priced">Has a price</option><option value="unpriced">No price yet</option><option value="dup">Possible duplicates</option><option value="deleted">Deleted</option></select>
-    <button class="btn sm dan" id="pr-bulk" hidden>Delete selected</button></div>
-  <div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="stack"><thead><tr><th style="width:36px"><input type="checkbox" id="pr-all" aria-label="Select all on page"></th><th>Product</th><th>Brand</th><th>Kind</th><th class="r">From</th><th class="r">Stock</th><th>Status</th><th></th></tr></thead><tbody id="pr-body"></tbody></table></div></div>
-  <div class="pager" id="pr-pager"></div>
-</section>
+      let db = null, writable = true;
+      const S = { base: [], sample: { orders: [], customers: [], inquiries: [], stock: {} }, P: new Map(), O: [], C: [], I: [], cfg: { lowKg: 2, showSample: true }, cfgLoaded: false };
+      const ui = { view: 'overview', or: { q: '', st: '', ch: '', page: 0 }, pr: { q: '', seg: '', st: '', page: 0, sel: new Set() }, inv: { q: '', f: '', page: 0 }, cu: { q: '', t: '', page: 0 } };
 
-<section class="view" id="v-inventory" hidden>
-  <div class="top"><div><h1>Inventory</h1><p>Stock is tracked in kilograms of oil for every product you give a stock level.</p></div></div>
-  <div class="kpis" id="in-kpis"></div>
-  <div class="bar"><input class="in" id="in-q" type="search" placeholder="Search tracked products" aria-label="Search inventory"><select class="in" id="in-f" aria-label="Filter"><option value="">All tracked</option><option value="low">Low stock</option><option value="out">Out of stock</option></select></div>
-  <div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="stack"><thead><tr><th>Product</th><th class="r">In stock</th><th class="r">Sold, 30 days</th><th class="r">Days left</th><th class="r">Value</th><th>Adjust</th></tr></thead><tbody id="in-body"></tbody></table></div></div>
-  <div class="pager" id="in-pager"></div>
-</section>
+      function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2600); }
+      function today() { return ymd(new Date()); }
 
-<section class="view" id="v-customers" hidden>
-  <div class="top"><div><h1>Customers</h1><p id="cu-lede"></p></div><button class="btn pri" id="newCust">Add customer</button></div>
-  <div class="bar"><input class="in" id="cu-q" type="search" placeholder="Search name, email, country" aria-label="Search customers"><select class="in" id="cu-t" aria-label="Type"><option value="">Retail and wholesale</option><option>Retail</option><option>Wholesale</option></select></div>
-  <div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="stack"><thead><tr><th>Customer</th><th>Country</th><th>Type</th><th class="r">Orders</th><th class="r">Spent</th><th>Last order</th></tr></thead><tbody id="cu-body"></tbody></table></div></div>
-  <div class="pager" id="cu-pager"></div>
-</section>
+      /* ---------- data ---------- */
+      function products() {
+        const out = [];
+        const seen = new Set();
+        for (const b of S.base) {
+          seen.add(b.h);
+          const o = S.P.get(b.h);
+          const p = { id: b.h, name: b.n, brand: b.b, segment: b.s, line: b.l, prices: b.pr || {}, dup: b.d || '', status: b.so ? 'draft' : 'active', base: true, stock: null, url: 'https://raeesfragrance.com/products/' + b.h };
+          if (o) Object.assign(p, { name: o.name ?? p.name, brand: o.brand ?? p.brand, segment: o.segment ?? p.segment, line: o.line ?? p.line, prices: o.prices ?? p.prices, status: o.status ?? p.status, stock: o.stock ?? null, deleted: !!o.deleted, desc: o.desc || '' });
+          if (p.stock == null && S.cfg.showSample && S.sample.stock[b.h] != null) { p.stock = S.sample.stock[b.h]; p.sampleStock = true; }
+          out.push(p);
+        }
+        for (const [id, o] of S.P) if (!seen.has(id)) out.push({ id, name: o.name, brand: o.brand || '', segment: o.segment || 'RAEES house', line: o.line || '', prices: o.prices || {}, status: o.status || 'active', stock: o.stock ?? null, deleted: !!o.deleted, desc: o.desc || '', base: false, isNew: true, created: o.created });
+        return out;
+      }
+      let PCACHE = null; const prods = () => PCACHE || (PCACHE = products());
+      const prodMap = () => new Map(prods().map((p) => [p.id, p]));
+      const minPrice = (p) => { const v = Object.values(p.prices || {}).map(Number).filter((x) => x > 0); return v.length ? Math.min(...v) : null; };
+      const orders = () => [...S.O, ...(S.cfg.showSample ? S.sample.orders : [])].sort((a, b) => b.date.localeCompare(a.date) || (b.number || 0) - (a.number || 0));
+      const customersRaw = () => [...S.C, ...(S.cfg.showSample ? S.sample.customers : [])];
+      const inquiries = () => [...S.I, ...(S.cfg.showSample ? S.sample.inquiries : [])];
+      const counted = (o) => COUNTED.has(o.status);
 
-<style>
-.pipe{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}
-.col{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:200px}
-.col h3{font-family:var(--sans);font-size:14px;font-weight:600;display:flex;justify-content:space-between;margin:2px 4px 10px}
-.lead{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;cursor:pointer;font-size:13px}
-.lead b{display:block;font-size:14px}
-.lead .m{color:var(--mut)}
-</style>
-<section class="view" id="v-wholesale" hidden>
-  <div class="top"><div><h1>Wholesale and private label</h1><p id="wh-lede"></p></div><button class="btn pri" id="newInq">Add inquiry</button></div>
-  <div class="kpis" id="wh-kpis"></div>
-  <div class="pipe" id="pipe"></div>
-</section>
+      function customers() {
+        const m = new Map();
+        for (const c of customersRaw()) m.set((c.email || c.id).toLowerCase(), { ...c, orders: 0, spent: 0, last: '' });
+        for (const o of orders()) {
+          const k = (o.email || o.customer || '').toLowerCase(); if (!k) continue;
+          if (!m.has(k)) m.set(k, { id: 'o:' + k, name: o.customer, email: o.email, country: o.country, type: o.channel === 'Wholesale' ? 'Wholesale' : 'Retail', orders: 0, spent: 0, last: '', derived: true, sample: o.sample });
+          const c = m.get(k); c.orders++; if (counted(o)) c.spent += +o.total || 0; if (o.date > c.last) c.last = o.date;
+        }
+        return [...m.values()];
+      }
 
-<section class="view" id="v-settings" hidden>
-  <div class="top"><div><h1>Settings</h1><p>Changes stay in this browser tab until you click Download data.json.</p></div></div>
-  <div class="card"><h2>Stock alerts</h2><p class="sub">A product is low on stock at or below this many kilograms.</p>
-    <div class="bar"><input class="in" id="set-low" type="number" min="0" step="0.1" style="max-width:160px" aria-label="Low stock threshold, kg"><span class="mu">kg</span><button class="btn" id="set-save">Save</button></div></div>
-  <div class="card"><h2>Export</h2><p class="sub">Copies the data as CSV, ready to paste into a spreadsheet.</p>
-    <div class="bar"><button class="btn" data-exp="orders">Copy orders</button><button class="btn" data-exp="products">Copy products</button><button class="btn" data-exp="customers">Copy customers</button><button class="btn" data-exp="inquiries">Copy inquiries</button></div></div>
-  <div class="card"><h2>About this data</h2><p class="sub">The catalogue of 1,427 products was read from raeesfragrance.com on 14 Dec 2026. Prices came across for 75 of them; set the rest from each product's edit screen. This app does not change the live Shopify store: products you add or delete here stay here.</p></div>
-</section>
-</main>
-</div>
+      /* ---------- views ---------- */
+      function setView(v) {
+        if (!$('#v-' + v)) v = 'overview';
+        ui.view = v;
+        $$('.view').forEach((s) => s.hidden = s.id !== 'v-' + v);
+        $$('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.v === v));
+        render();
+      }
+      function render() {
+        PCACHE = null;
+        const all = orders();
+        $('#ct-orders').textContent = all.filter((o) => o.status === 'Pending' || o.status === 'Paid').length || '';
+        $('#ct-products').textContent = prods().filter((p) => !p.deleted).length.toLocaleString();
+        const low = prods().filter((p) => !p.deleted && p.stock != null && p.stock <= S.cfg.lowKg).length;
+        $('#ct-low').textContent = low ? low + ' low' : '';
+        $('#ct-inq').textContent = inquiries().filter((i) => i.stage === 'New').length || '';
+        ({ overview: rOverview, orders: rOrders, products: rProducts, inventory: rInventory, customers: rCustomers, wholesale: rWholesale, settings: rSettings })[ui.view]();
+      }
+      const bars = (rows, fmt = money) => { const mx = Math.max(1, ...rows.map((r) => r[1])); return rows.length ? rows.map(([k, v, extra]) => `<div class="hb"><span class="t" title="${esc(k)}">${esc(k)}</span><span class="tr"><span class="f" style="width:${(v / mx * 100).toFixed(1)}%"></span></span><span class="n">${fmt(v)}${extra ? ' <span class="mu">' + esc(extra) + '</span>' : ''}</span></div>`).join('') : '<div class="empty">Nothing in this period</div>'; };
+      const pill = (s) => `<span class="pill p-${esc(s)}">${esc(s)}</span>`;
+      const sampleTag = (x) => x.sample ? '<span class="tag">sample</span>' : '';
+      function delta(cur, prev, good = 1) {
+        if (!prev) return '<span class="mu">no earlier data</span>';
+        const d = (cur - prev) / prev * 100, cls = (d >= 0) === (good > 0) ? 'up' : 'dn';
+        return `<span class="${cls}">${d >= 0 ? '▲' : '▼'} ${Math.abs(d).toFixed(1)}%</span> <span class="mu">vs previous period</span>`;
+      }
 
-<style>
-.ov{position:fixed;inset:0;background:rgba(20,10,14,.45);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;z-index:50;overflow:auto}
-.ov[hidden]{display:none}
-.dlg{background:var(--bg);border:1px solid var(--line);border-radius:14px;width:min(760px,100%);padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-.dlg h2{font-size:26px;margin-bottom:14px}
-.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-bottom:12px}
-.fg label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
-.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:16px}
-.acts .grow{margin-right:auto}
-.li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.2fr) 70px 90px 36px;gap:6px;margin-bottom:6px;align-items:center}
-@media(max-width:600px){.li{grid-template-columns:1fr 1fr}.li .in:first-child{grid-column:1/-1}}
-.tot{display:grid;grid-template-columns:auto auto;justify-content:end;gap:4px 18px;font-variant-numeric:tabular-nums;margin-top:10px}
-.tot b{font-size:18px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:60;font-size:14px}
-.toast[hidden]{display:none}
-</style>
-<div class="ov" id="ov" hidden><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
-<div class="toast" id="toast" hidden></div>
-<datalist id="prodlist"></datalist>
-
-<script>
-{
-const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money = (v) => '$' + Math.round(+v || 0).toLocaleString('en-US');
-const money2 = (v) => '$' + (+v || 0).toLocaleString('en-US', {maximumFractionDigits: 2});
-const num = (v) => (+v || 0).toLocaleString('en-US', {maximumFractionDigits: 1});
-const pad = (n) => String(n).padStart(2, '0');
-const ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-const parseD = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
-const addDays = (s, n) => { const d = parseD(s); d.setDate(d.getDate() + n); return ymd(d); };
-const fmtD = (s) => parseD(s).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'});
-const SIZES = ['100 g', '250 g', '500 g', '1 kg', '5 kg'];
-const KG = {'100 g': .1, '250 g': .25, '500 g': .5, '1 kg': 1, '5 kg': 5};
-const RATIO = [1, 94 / 41, 172 / 41, 312 / 41, 1560 / 41];
-const STATUSES = ['Pending', 'Paid', 'Shipped', 'Delivered', 'Refunded', 'Cancelled'];
-const COUNTED = new Set(['Paid', 'Shipped', 'Delivered']);
-const STAGES = ['New', 'Contacted', 'Quoted', 'Won', 'Lost'];
-const SEGS = ['Designer', 'Middle Eastern', 'Niche', 'Single note & accord', 'Mass & Body', 'Celebrity & Mass', 'RAEES house', 'Sample kit'];
-
-let db = null, writable = true;
-const S = {base: [], sample: {orders: [], customers: [], inquiries: [], stock: {}}, P: new Map(), O: [], C: [], I: [], cfg: {lowKg: 2, showSample: true}, cfgLoaded: false};
-const ui = {view: 'overview', or: {q: '', st: '', ch: '', page: 0}, pr: {q: '', seg: '', st: '', page: 0, sel: new Set()}, inv: {q: '', f: '', page: 0}, cu: {q: '', t: '', page: 0}};
-
-function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2600); }
-function today() { return ymd(new Date()); }
-
-/* ---------- data ---------- */
-function products() {
-  const out = [];
-  const seen = new Set();
-  for (const b of S.base) {
-    seen.add(b.h);
-    const o = S.P.get(b.h);
-    const p = {id: b.h, name: b.n, brand: b.b, segment: b.s, line: b.l, prices: b.pr || {}, dup: b.d || '', status: b.so ? 'draft' : 'active', base: true, stock: null, url: 'https://raeesfragrance.com/products/' + b.h};
-    if (o) Object.assign(p, {name: o.name ?? p.name, brand: o.brand ?? p.brand, segment: o.segment ?? p.segment, line: o.line ?? p.line, prices: o.prices ?? p.prices, status: o.status ?? p.status, stock: o.stock ?? null, deleted: !!o.deleted, desc: o.desc || ''});
-    if (p.stock == null && S.cfg.showSample && S.sample.stock[b.h] != null) { p.stock = S.sample.stock[b.h]; p.sampleStock = true; }
-    out.push(p);
-  }
-  for (const [id, o] of S.P) if (!seen.has(id)) out.push({id, name: o.name, brand: o.brand || '', segment: o.segment || 'RAEES house', line: o.line || '', prices: o.prices || {}, status: o.status || 'active', stock: o.stock ?? null, deleted: !!o.deleted, desc: o.desc || '', base: false, isNew: true, created: o.created});
-  return out;
-}
-let PCACHE = null; const prods = () => PCACHE || (PCACHE = products());
-const prodMap = () => new Map(prods().map((p) => [p.id, p]));
-const minPrice = (p) => { const v = Object.values(p.prices || {}).map(Number).filter((x) => x > 0); return v.length ? Math.min(...v) : null; };
-const orders = () => [...S.O, ...(S.cfg.showSample ? S.sample.orders : [])].sort((a, b) => b.date.localeCompare(a.date) || (b.number || 0) - (a.number || 0));
-const customersRaw = () => [...S.C, ...(S.cfg.showSample ? S.sample.customers : [])];
-const inquiries = () => [...S.I, ...(S.cfg.showSample ? S.sample.inquiries : [])];
-const counted = (o) => COUNTED.has(o.status);
-
-function customers() {
-  const m = new Map();
-  for (const c of customersRaw()) m.set((c.email || c.id).toLowerCase(), {...c, orders: 0, spent: 0, last: ''});
-  for (const o of orders()) {
-    const k = (o.email || o.customer || '').toLowerCase(); if (!k) continue;
-    if (!m.has(k)) m.set(k, {id: 'o:' + k, name: o.customer, email: o.email, country: o.country, type: o.channel === 'Wholesale' ? 'Wholesale' : 'Retail', orders: 0, spent: 0, last: '', derived: true, sample: o.sample});
-    const c = m.get(k); c.orders++; if (counted(o)) c.spent += +o.total || 0; if (o.date > c.last) c.last = o.date;
-  }
-  return [...m.values()];
-}
-
-/* ---------- views ---------- */
-function setView(v) {
-  if (!$('#v-' + v)) v = 'overview';
-  ui.view = v;
-  $$('.view').forEach((s) => s.hidden = s.id !== 'v-' + v);
-  $$('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.v === v));
-  render();
-}
-function render() {
-  PCACHE = null;
-  const all = orders();
-  $('#ct-orders').textContent = all.filter((o) => o.status === 'Pending' || o.status === 'Paid').length || '';
-  $('#ct-products').textContent = prods().filter((p) => !p.deleted).length.toLocaleString();
-  const low = prods().filter((p) => !p.deleted && p.stock != null && p.stock <= S.cfg.lowKg).length;
-  $('#ct-low').textContent = low ? low + ' low' : '';
-  $('#ct-inq').textContent = inquiries().filter((i) => i.stage === 'New').length || '';
-  ({overview: rOverview, orders: rOrders, products: rProducts, inventory: rInventory, customers: rCustomers, wholesale: rWholesale, settings: rSettings})[ui.view]();
-}
-const bars = (rows, fmt = money) => { const mx = Math.max(1, ...rows.map((r) => r[1])); return rows.length ? rows.map(([k, v, extra]) => `<div class="hb"><span class="t" title="${esc(k)}">${esc(k)}</span><span class="tr"><span class="f" style="width:${(v / mx * 100).toFixed(1)}%"></span></span><span class="n">${fmt(v)}${extra ? ' <span class="mu">' + esc(extra) + '</span>' : ''}</span></div>`).join('') : '<div class="empty">Nothing in this period</div>'; };
-const pill = (s) => `<span class="pill p-${esc(s)}">${esc(s)}</span>`;
-const sampleTag = (x) => x.sample ? '<span class="tag">sample</span>' : '';
-function delta(cur, prev, good = 1) {
-  if (!prev) return '<span class="mu">no earlier data</span>';
-  const d = (cur - prev) / prev * 100, cls = (d >= 0) === (good > 0) ? 'up' : 'dn';
-  return `<span class="${cls}">${d >= 0 ? '▲' : '▼'} ${Math.abs(d).toFixed(1)}%</span> <span class="mu">vs previous period</span>`;
-}
-
-function rOverview() {
-  const days = +$('#period').value, end = today(), start = addDays(end, -days + 1), pstart = addDays(start, -days), pend = addDays(start, -1);
-  const all = orders();
-  const inP = all.filter((o) => o.date >= start && o.date <= end), prv = all.filter((o) => o.date >= pstart && o.date <= pend);
-  const rev = (a) => a.filter(counted).reduce((s, o) => s + (+o.total || 0), 0);
-  const cnt = (a) => a.filter(counted).length;
-  const units = (a) => a.filter(counted).reduce((s, o) => s + o.items.reduce((t, i) => t + (+i.qty || 0), 0), 0);
-  const refunds = (a) => a.filter((o) => o.status === 'Refunded').reduce((s, o) => s + (+o.total || 0), 0);
-  const R = rev(inP), Rp = rev(prv), N = cnt(inP), Np = cnt(prv), A = N ? R / N : 0, Ap = Np ? Rp / Np : 0;
-  const newC = (() => { const first = new Map(); [...all].reverse().forEach((o) => { const k = (o.email || o.customer).toLowerCase(); if (!first.has(k)) first.set(k, o.date); }); let a = 0, b = 0; first.forEach((d) => { if (d >= start && d <= end) a++; else if (d >= pstart && d <= pend) b++; }); return [a, b]; })();
-  $('#ov-lede').textContent = `${fmtD(start)} – ${fmtD(end)}. Revenue counts paid, shipped and delivered orders, including shipping.`;
-  const k = [['Revenue', money(R), delta(R, Rp)], ['Orders', N.toLocaleString(), delta(N, Np)], ['Average order', money(A), delta(A, Ap)], ['Units sold', units(inP).toLocaleString(), delta(units(inP), units(prv))], ['New customers', newC[0], delta(newC[0], newC[1])], ['Refunded', money(refunds(inP)), delta(refunds(inP), refunds(prv), -1)]];
-  $('#ov-kpis').innerHTML = k.map(([l, v, c]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${esc(v)}</div><div class="c">${c}</div></div>`).join('');
-  // revenue series
-  const byDay = new Map(); for (let d = start; d <= end; d = addDays(d, 1)) byDay.set(d, 0);
-  inP.filter(counted).forEach((o) => byDay.set(o.date, (byDay.get(o.date) || 0) + (+o.total || 0)));
-  let series = [...byDay];
-  if (days > 90) { const w = new Map(); series.forEach(([d, v]) => { const dt = parseD(d); const key = ymd(new Date(dt.getFullYear(), dt.getMonth(), 1)); w.set(key, (w.get(key) || 0) + v); }); series = [...w]; $('#rev-sub').textContent = 'Monthly revenue from paid, shipped and delivered orders'; }
-  else if (days > 30) { const w = new Map(); series.forEach(([d, v], i) => { const key = series[i - (i % 7)][0]; w.set(key, (w.get(key) || 0) + v); }); series = [...w]; $('#rev-sub').textContent = 'Weekly revenue from paid, shipped and delivered orders'; }
-  else $('#rev-sub').textContent = 'Daily revenue from paid, shipped and delivered orders';
-  drawBars($('#rev-chart'), series, days > 90 ? 'month' : days > 30 ? 'week' : 'day');
-  // top products
-  const tp = new Map(), ch = new Map(), cty = new Map(), st = new Map();
-  inP.forEach((o) => { st.set(o.status, (st.get(o.status) || 0) + 1); if (!counted(o)) return; o.items.forEach((i) => tp.set(i.n, (tp.get(i.n) || 0) + i.qty * i.price)); ch.set(o.channel, (ch.get(o.channel) || 0) + (+o.total || 0)); cty.set(o.country || 'Unknown', (cty.get(o.country || 'Unknown') || 0) + (+o.total || 0)); });
-  const top = (m, n) => [...m].sort((a, b) => b[1] - a[1]).slice(0, n);
-  $('#ov-top').innerHTML = bars(top(tp, 8));
-  $('#ov-ch').innerHTML = bars(top(ch, 5).map(([k, v]) => [k, v, R ? Math.round(v / R * 100) + '%' : '']));
-  $('#ov-cty').innerHTML = bars(top(cty, 8));
-  $('#ov-st').innerHTML = bars(STATUSES.filter((s) => st.get(s)).map((s) => [s, st.get(s)]), (v) => v.toLocaleString());
-  const toShip = all.filter((o) => o.status === 'Paid' || o.status === 'Pending');
-  const lowP = prods().filter((p) => !p.deleted && p.stock != null && p.stock <= S.cfg.lowKg).sort((a, b) => a.stock - b.stock);
-  $('#ov-todo').innerHTML = `<div class="hb" style="grid-template-columns:1fr auto"><span>Orders waiting to ship</span><a href="#orders" class="btn sm" data-go="Paid">${toShip.length} to fulfil</a></div>
+      function rOverview() {
+        const days = +$('#period').value, end = today(), start = addDays(end, -days + 1), pstart = addDays(start, -days), pend = addDays(start, -1);
+        const all = orders();
+        const inP = all.filter((o) => o.date >= start && o.date <= end), prv = all.filter((o) => o.date >= pstart && o.date <= pend);
+        const rev = (a) => a.filter(counted).reduce((s, o) => s + (+o.total || 0), 0);
+        const cnt = (a) => a.filter(counted).length;
+        const units = (a) => a.filter(counted).reduce((s, o) => s + o.items.reduce((t, i) => t + (+i.qty || 0), 0), 0);
+        const refunds = (a) => a.filter((o) => o.status === 'Refunded').reduce((s, o) => s + (+o.total || 0), 0);
+        const R = rev(inP), Rp = rev(prv), N = cnt(inP), Np = cnt(prv), A = N ? R / N : 0, Ap = Np ? Rp / Np : 0;
+        const newC = (() => { const first = new Map();[...all].reverse().forEach((o) => { const k = (o.email || o.customer).toLowerCase(); if (!first.has(k)) first.set(k, o.date); }); let a = 0, b = 0; first.forEach((d) => { if (d >= start && d <= end) a++; else if (d >= pstart && d <= pend) b++; }); return [a, b]; })();
+        $('#ov-lede').textContent = `${fmtD(start)} – ${fmtD(end)}. Revenue counts paid, shipped and delivered orders, including shipping.`;
+        const k = [['Revenue', money(R), delta(R, Rp)], ['Orders', N.toLocaleString(), delta(N, Np)], ['Average order', money(A), delta(A, Ap)], ['Units sold', units(inP).toLocaleString(), delta(units(inP), units(prv))], ['New customers', newC[0], delta(newC[0], newC[1])], ['Refunded', money(refunds(inP)), delta(refunds(inP), refunds(prv), -1)]];
+        $('#ov-kpis').innerHTML = k.map(([l, v, c]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${esc(v)}</div><div class="c">${c}</div></div>`).join('');
+        // revenue series
+        const byDay = new Map(); for (let d = start; d <= end; d = addDays(d, 1)) byDay.set(d, 0);
+        inP.filter(counted).forEach((o) => byDay.set(o.date, (byDay.get(o.date) || 0) + (+o.total || 0)));
+        let series = [...byDay];
+        if (days > 90) { const w = new Map(); series.forEach(([d, v]) => { const dt = parseD(d); const key = ymd(new Date(dt.getFullYear(), dt.getMonth(), 1)); w.set(key, (w.get(key) || 0) + v); }); series = [...w]; $('#rev-sub').textContent = 'Monthly revenue from paid, shipped and delivered orders'; }
+        else if (days > 30) { const w = new Map(); series.forEach(([d, v], i) => { const key = series[i - (i % 7)][0]; w.set(key, (w.get(key) || 0) + v); }); series = [...w]; $('#rev-sub').textContent = 'Weekly revenue from paid, shipped and delivered orders'; }
+        else $('#rev-sub').textContent = 'Daily revenue from paid, shipped and delivered orders';
+        drawBars($('#rev-chart'), series, days > 90 ? 'month' : days > 30 ? 'week' : 'day');
+        // top products
+        const tp = new Map(), ch = new Map(), cty = new Map(), st = new Map();
+        inP.forEach((o) => { st.set(o.status, (st.get(o.status) || 0) + 1); if (!counted(o)) return; o.items.forEach((i) => tp.set(i.n, (tp.get(i.n) || 0) + i.qty * i.price)); ch.set(o.channel, (ch.get(o.channel) || 0) + (+o.total || 0)); cty.set(o.country || 'Unknown', (cty.get(o.country || 'Unknown') || 0) + (+o.total || 0)); });
+        const top = (m, n) => [...m].sort((a, b) => b[1] - a[1]).slice(0, n);
+        $('#ov-top').innerHTML = bars(top(tp, 8));
+        $('#ov-ch').innerHTML = bars(top(ch, 5).map(([k, v]) => [k, v, R ? Math.round(v / R * 100) + '%' : '']));
+        $('#ov-cty').innerHTML = bars(top(cty, 8));
+        $('#ov-st').innerHTML = bars(STATUSES.filter((s) => st.get(s)).map((s) => [s, st.get(s)]), (v) => v.toLocaleString());
+        const toShip = all.filter((o) => o.status === 'Paid' || o.status === 'Pending');
+        const lowP = prods().filter((p) => !p.deleted && p.stock != null && p.stock <= S.cfg.lowKg).sort((a, b) => a.stock - b.stock);
+        $('#ov-todo').innerHTML = `<div class="hb" style="grid-template-columns:1fr auto"><span>Orders waiting to ship</span><a href="#orders" class="btn sm" data-go="Paid">${toShip.length} to fulfil</a></div>
     <div class="hb" style="grid-template-columns:1fr auto"><span>Products low on stock (≤ ${num(S.cfg.lowKg)} kg)</span><a href="#inventory" class="btn sm" data-low="1">${lowP.length} to reorder</a></div>
     <div class="hb" style="grid-template-columns:1fr auto"><span>New wholesale inquiries</span><a href="#wholesale" class="btn sm">${inquiries().filter((i) => i.stage === 'New').length} new</a></div>
     ${lowP.slice(0, 5).map((p) => `<div class="hb" style="grid-template-columns:1fr auto"><span class="t">${esc(p.name)}</span><span class="${p.stock <= 0 ? 'dn' : 'mu'}">${num(p.stock)} kg</span></div>`).join('')}`;
-  $('#ov-recent').innerHTML = `<table><tbody>${all.slice(0, 6).map((o) => `<tr class="ck" data-order="${esc(o.id)}"><td>#${esc(o.number)}${sampleTag(o)}</td><td>${esc(o.customer)}</td><td>${pill(o.status)}</td><td class="r">${money(o.total)}</td></tr>`).join('')}</tbody></table>`;
-}
+        $('#ov-recent').innerHTML = `<table><tbody>${all.slice(0, 6).map((o) => `<tr class="ck" data-order="${esc(o.id)}"><td>#${esc(o.number)}${sampleTag(o)}</td><td>${esc(o.customer)}</td><td>${pill(o.status)}</td><td class="r">${money(o.total)}</td></tr>`).join('')}</tbody></table>`;
+      }
 
-function drawBars(el, series, unit) {
-  const W = el.clientWidth || 600, H = 240, m = {t: 12, r: 10, b: 26, l: 56};
-  const mx = Math.max(1, ...series.map((s) => s[1]));
-  const step = Math.pow(10, Math.floor(Math.log10(mx))), top = Math.ceil(mx / step) * step;
-  const bw = (W - m.l - m.r) / Math.max(1, series.length), y = (v) => H - m.b - v / top * (H - m.t - m.b);
-  const lab = (d) => unit === 'month' ? parseD(d).toLocaleDateString('en-GB', {month: 'short'}) : parseD(d).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'});
-  const every = Math.ceil(series.length / Math.max(2, Math.floor((W - m.l) / 70)));
-  let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Bar chart of revenue per ${unit}">`;
-  for (let i = 0; i <= 4; i++) { const v = top * i / 4; s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l - 8}" y="${y(v)}" dy="4" text-anchor="end">${esc(money(v))}</text>`; }
-  series.forEach(([d, v], i) => { const x = m.l + i * bw; s += `<rect x="${x + bw * .15}" y="${y(v)}" width="${Math.max(1, bw * .7)}" height="${Math.max(0, H - m.b - y(v))}" rx="2" fill="var(--oud2)" data-i="${i}"/>`; if (i % every === 0) s += `<text x="${x + bw / 2}" y="${H - 8}" text-anchor="middle">${esc(lab(d))}</text>`; });
-  el.innerHTML = s + '</svg><div class="tip" hidden></div>';
-  const tip = $('.tip', el);
-  el.onpointermove = (e) => { const r = e.target.closest('rect'); if (!r) { tip.hidden = true; return; } const [d, v] = series[+r.dataset.i]; tip.textContent = (unit === 'week' ? 'Week of ' : '') + (unit === 'month' ? parseD(d).toLocaleDateString('en-GB', {month: 'long', year: 'numeric'}) : fmtD(d)) + ': ' + money(v); tip.hidden = false; const b = el.getBoundingClientRect(); let x = e.clientX - b.left + 12; if (x + tip.offsetWidth > b.width) x = e.clientX - b.left - tip.offsetWidth - 12; tip.style.left = x + 'px'; tip.style.top = (e.clientY - b.top - 30) + 'px'; };
-  el.onpointerleave = () => tip.hidden = true;
-}
+      function drawBars(el, series, unit) {
+        const W = el.clientWidth || 600, H = 240, m = { t: 12, r: 10, b: 26, l: 56 };
+        const mx = Math.max(1, ...series.map((s) => s[1]));
+        const step = Math.pow(10, Math.floor(Math.log10(mx))), top = Math.ceil(mx / step) * step;
+        const bw = (W - m.l - m.r) / Math.max(1, series.length), y = (v) => H - m.b - v / top * (H - m.t - m.b);
+        const lab = (d) => unit === 'month' ? parseD(d).toLocaleDateString('en-GB', { month: 'short' }) : parseD(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+        const every = Math.ceil(series.length / Math.max(2, Math.floor((W - m.l) / 70)));
+        let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Bar chart of revenue per ${unit}">`;
+        for (let i = 0; i <= 4; i++) { const v = top * i / 4; s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l - 8}" y="${y(v)}" dy="4" text-anchor="end">${esc(money(v))}</text>`; }
+        series.forEach(([d, v], i) => { const x = m.l + i * bw; s += `<rect x="${x + bw * .15}" y="${y(v)}" width="${Math.max(1, bw * .7)}" height="${Math.max(0, H - m.b - y(v))}" rx="2" fill="var(--oud2)" data-i="${i}"/>`; if (i % every === 0) s += `<text x="${x + bw / 2}" y="${H - 8}" text-anchor="middle">${esc(lab(d))}</text>`; });
+        el.innerHTML = s + '</svg><div class="tip" hidden></div>';
+        const tip = $('.tip', el);
+        el.onpointermove = (e) => { const r = e.target.closest('rect'); if (!r) { tip.hidden = true; return; } const [d, v] = series[+r.dataset.i]; tip.textContent = (unit === 'week' ? 'Week of ' : '') + (unit === 'month' ? parseD(d).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : fmtD(d)) + ': ' + money(v); tip.hidden = false; const b = el.getBoundingClientRect(); let x = e.clientX - b.left + 12; if (x + tip.offsetWidth > b.width) x = e.clientX - b.left - tip.offsetWidth - 12; tip.style.left = x + 'px'; tip.style.top = (e.clientY - b.top - 30) + 'px'; };
+        el.onpointerleave = () => tip.hidden = true;
+      }
 
-function pager(el, total, page, per, cb) {
-  const pages = Math.max(1, Math.ceil(total / per));
-  el.innerHTML = `<span>${total ? (page * per + 1).toLocaleString() + '–' + Math.min(total, (page + 1) * per).toLocaleString() + ' of ' + total.toLocaleString() : '0 results'}</span><button class="btn sm" data-p="-1" ${page ? '' : 'disabled'}>Previous</button><button class="btn sm" data-p="1" ${page + 1 < pages ? '' : 'disabled'}>Next</button>`;
-  el.onclick = (e) => { const b = e.target.closest('[data-p]'); if (b) cb(page + +b.dataset.p); };
-}
+      function pager(el, total, page, per, cb) {
+        const pages = Math.max(1, Math.ceil(total / per));
+        el.innerHTML = `<span>${total ? (page * per + 1).toLocaleString() + '–' + Math.min(total, (page + 1) * per).toLocaleString() + ' of ' + total.toLocaleString() : '0 results'}</span><button class="btn sm" data-p="-1" ${page ? '' : 'disabled'}>Previous</button><button class="btn sm" data-p="1" ${page + 1 < pages ? '' : 'disabled'}>Next</button>`;
+        el.onclick = (e) => { const b = e.target.closest('[data-p]'); if (b) cb(page + +b.dataset.p); };
+      }
 
-function filteredOrders() {
-  const q = ui.or.q.toLowerCase();
-  return orders().filter((o) => (!ui.or.st || o.status === ui.or.st) && (!ui.or.ch || o.channel === ui.or.ch) && (!q || (String(o.number) + ' ' + o.customer + ' ' + (o.email || '') + ' ' + o.items.map((i) => i.n).join(' ')).toLowerCase().includes(q)));
-}
-function rOrders() {
-  const all = orders(), f = filteredOrders(), per = 25;
-  if (ui.or.page * per >= f.length) ui.or.page = 0;
-  $('#or-lede').textContent = `${all.length.toLocaleString()} orders · ${all.filter((o) => o.status === 'Pending' || o.status === 'Paid').length} waiting to ship · ${money(all.filter(counted).reduce((s, o) => s + o.total, 0))} lifetime revenue`;
-  $('#or-body').innerHTML = f.slice(ui.or.page * per, (ui.or.page + 1) * per).map((o) => `<tr class="ck" data-order="${esc(o.id)}"><td><b>#${esc(o.number)}</b>${sampleTag(o)}</td><td>${esc(fmtD(o.date))}</td><td>${esc(o.customer)}<div class="mu" style="font-size:12px">${esc(o.country || '')}</div></td><td>${esc(o.channel)}</td><td>${o.items.reduce((s, i) => s + (+i.qty || 0), 0)}</td><td>${pill(o.status)}</td><td class="r">${money2(o.total)}</td></tr>`).join('') || '<tr><td colspan="7" class="empty">No orders match. Try another search, or create one with New order.</td></tr>';
-  pager($('#or-pager'), f.length, ui.or.page, per, (p) => { ui.or.page = p; rOrders(); });
-}
+      function filteredOrders() {
+        const q = ui.or.q.toLowerCase();
+        return orders().filter((o) => (!ui.or.st || o.status === ui.or.st) && (!ui.or.ch || o.channel === ui.or.ch) && (!q || (String(o.number) + ' ' + o.customer + ' ' + (o.email || '') + ' ' + o.items.map((i) => i.n).join(' ')).toLowerCase().includes(q)));
+      }
+      function rOrders() {
+        const all = orders(), f = filteredOrders(), per = 25;
+        if (ui.or.page * per >= f.length) ui.or.page = 0;
+        $('#or-lede').textContent = `${all.length.toLocaleString()} orders · ${all.filter((o) => o.status === 'Pending' || o.status === 'Paid').length} waiting to ship · ${money(all.filter(counted).reduce((s, o) => s + o.total, 0))} lifetime revenue`;
+        $('#or-body').innerHTML = f.slice(ui.or.page * per, (ui.or.page + 1) * per).map((o) => `<tr class="ck" data-order="${esc(o.id)}"><td><b>#${esc(o.number)}</b>${sampleTag(o)}</td><td>${esc(fmtD(o.date))}</td><td>${esc(o.customer)}<div class="mu" style="font-size:12px">${esc(o.country || '')}</div></td><td>${esc(o.channel)}</td><td>${o.items.reduce((s, i) => s + (+i.qty || 0), 0)}</td><td>${pill(o.status)}</td><td class="r">${money2(o.total)}</td></tr>`).join('') || '<tr><td colspan="7" class="empty">No orders match. Try another search, or create one with New order.</td></tr>';
+        pager($('#or-pager'), f.length, ui.or.page, per, (p) => { ui.or.page = p; rOrders(); });
+      }
 
-function filteredProducts() {
-  const q = ui.pr.q.toLowerCase(), st = ui.pr.st;
-  return prods().filter((p) => {
-    if (st === 'deleted') { if (!p.deleted) return false; } else if (p.deleted) return false;
-    if (st === 'active' && p.status !== 'active') return false;
-    if (st === 'draft' && p.status !== 'draft') return false;
-    if (st === 'priced' && minPrice(p) == null) return false;
-    if (st === 'unpriced' && minPrice(p) != null) return false;
-    if (st === 'dup' && !p.dup) return false;
-    if (ui.pr.seg && p.segment !== ui.pr.seg) return false;
-    return !q || (p.name + ' ' + p.brand).toLowerCase().includes(q);
-  }).sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0) || (minPrice(b) != null) - (minPrice(a) != null) || a.name.localeCompare(b.name));
-}
-function rProducts() {
-  const all = prods().filter((p) => !p.deleted), f = filteredProducts(), per = 50;
-  if (ui.pr.page * per >= f.length) ui.pr.page = 0;
-  $('#pr-lede').textContent = `${all.length.toLocaleString()} products · ${all.filter((p) => minPrice(p) != null).length} priced · ${all.filter((p) => p.status === 'draft').length} drafts · ${prods().filter((p) => p.deleted).length} deleted`;
-  const del = ui.pr.st === 'deleted';
-  const rows = f.slice(ui.pr.page * per, (ui.pr.page + 1) * per);
-  $('#pr-body').innerHTML = rows.map((p) => `<tr><td><input type="checkbox" data-sel="${esc(p.id)}" ${ui.pr.sel.has(p.id) ? 'checked' : ''} aria-label="Select ${esc(p.name)}"></td><td><b>${esc(p.name)}</b>${p.isNew ? '<span class="tag">added here</span>' : ''}${p.dup ? '<span class="tag" title="Same scent as ' + esc(p.dup) + '">possible duplicate</span>' : ''}<div class="mu" style="font-size:12px">${esc(p.line)}</div></td><td>${esc(p.brand)}</td><td>${esc(p.segment)}</td><td class="r">${minPrice(p) != null ? money(minPrice(p)) : '<span class="mu">—</span>'}</td><td class="r">${p.stock != null ? num(p.stock) + ' kg' + (p.sampleStock ? '<span class="tag">sample</span>' : '') : '<span class="mu">—</span>'}</td><td>${del ? '<span class="pill p-Cancelled">Deleted</span>' : p.status === 'active' ? '<span class="pill p-Delivered">Active</span>' : '<span class="pill">Draft</span>'}</td><td style="white-space:nowrap">${del ? `<button class="btn sm" data-restore="${esc(p.id)}">Restore</button>` : `<button class="btn sm" data-edit="${esc(p.id)}">Edit</button> <button class="btn sm dan" data-del="${esc(p.id)}">Delete</button>`}</td></tr>`).join('') || '<tr><td colspan="8" class="empty">No products match.</td></tr>';
-  $('#pr-all').checked = rows.length > 0 && rows.every((p) => ui.pr.sel.has(p.id));
-  $('#pr-bulk').hidden = !ui.pr.sel.size || del;
-  $('#pr-bulk').textContent = `Delete ${ui.pr.sel.size} selected`;
-  pager($('#pr-pager'), f.length, ui.pr.page, per, (p) => { ui.pr.page = p; rProducts(); });
-}
+      function filteredProducts() {
+        const q = ui.pr.q.toLowerCase(), st = ui.pr.st;
+        return prods().filter((p) => {
+          if (st === 'deleted') { if (!p.deleted) return false; } else if (p.deleted) return false;
+          if (st === 'active' && p.status !== 'active') return false;
+          if (st === 'draft' && p.status !== 'draft') return false;
+          if (st === 'priced' && minPrice(p) == null) return false;
+          if (st === 'unpriced' && minPrice(p) != null) return false;
+          if (st === 'dup' && !p.dup) return false;
+          if (ui.pr.seg && p.segment !== ui.pr.seg) return false;
+          return !q || (p.name + ' ' + p.brand).toLowerCase().includes(q);
+        }).sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0) || (minPrice(b) != null) - (minPrice(a) != null) || a.name.localeCompare(b.name));
+      }
+      function rProducts() {
+        const all = prods().filter((p) => !p.deleted), f = filteredProducts(), per = 50;
+        if (ui.pr.page * per >= f.length) ui.pr.page = 0;
+        $('#pr-lede').textContent = `${all.length.toLocaleString()} products · ${all.filter((p) => minPrice(p) != null).length} priced · ${all.filter((p) => p.status === 'draft').length} drafts · ${prods().filter((p) => p.deleted).length} deleted`;
+        const del = ui.pr.st === 'deleted';
+        const rows = f.slice(ui.pr.page * per, (ui.pr.page + 1) * per);
+        $('#pr-body').innerHTML = rows.map((p) => `<tr><td><input type="checkbox" data-sel="${esc(p.id)}" ${ui.pr.sel.has(p.id) ? 'checked' : ''} aria-label="Select ${esc(p.name)}"></td><td><b>${esc(p.name)}</b>${p.isNew ? '<span class="tag">added here</span>' : ''}${p.dup ? '<span class="tag" title="Same scent as ' + esc(p.dup) + '">possible duplicate</span>' : ''}<div class="mu" style="font-size:12px">${esc(p.line)}</div></td><td>${esc(p.brand)}</td><td>${esc(p.segment)}</td><td class="r">${minPrice(p) != null ? money(minPrice(p)) : '<span class="mu">—</span>'}</td><td class="r">${p.stock != null ? num(p.stock) + ' kg' + (p.sampleStock ? '<span class="tag">sample</span>' : '') : '<span class="mu">—</span>'}</td><td>${del ? '<span class="pill p-Cancelled">Deleted</span>' : p.status === 'active' ? '<span class="pill p-Delivered">Active</span>' : '<span class="pill">Draft</span>'}</td><td style="white-space:nowrap">${del ? `<button class="btn sm" data-restore="${esc(p.id)}">Restore</button>` : `<button class="btn sm" data-edit="${esc(p.id)}">Edit</button> <button class="btn sm dan" data-del="${esc(p.id)}">Delete</button>`}</td></tr>`).join('') || '<tr><td colspan="8" class="empty">No products match.</td></tr>';
+        $('#pr-all').checked = rows.length > 0 && rows.every((p) => ui.pr.sel.has(p.id));
+        $('#pr-bulk').hidden = !ui.pr.sel.size || del;
+        $('#pr-bulk').textContent = `Delete ${ui.pr.sel.size} selected`;
+        pager($('#pr-pager'), f.length, ui.pr.page, per, (p) => { ui.pr.page = p; rProducts(); });
+      }
 
-function soldKg(days) {
-  const from = addDays(today(), -days + 1), m = new Map();
-  orders().filter((o) => counted(o) && o.date >= from).forEach((o) => o.items.forEach((i) => { if (KG[i.size]) m.set(i.h, (m.get(i.h) || 0) + KG[i.size] * i.qty); }));
-  return m;
-}
-function rInventory() {
-  const tr = prods().filter((p) => !p.deleted && p.stock != null), sold = soldKg(30), per = 40;
-  const val = (p) => (p.prices['1 kg'] ? +p.prices['1 kg'] : (p.prices['100 g'] ? p.prices['100 g'] * 7.6 : 0)) * Math.max(0, p.stock);
-  $('#in-kpis').innerHTML = [['Tracked products', tr.length.toLocaleString()], ['Low stock', tr.filter((p) => p.stock > 0 && p.stock <= S.cfg.lowKg).length], ['Out of stock', tr.filter((p) => p.stock <= 0).length], ['Stock on hand', num(tr.reduce((s, p) => s + Math.max(0, p.stock), 0)) + ' kg'], ['Value at 1 kg price', money(tr.reduce((s, p) => s + val(p), 0))]].map(([l, v]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${esc(v)}</div></div>`).join('');
-  const q = ui.inv.q.toLowerCase();
-  const f = tr.filter((p) => (!q || p.name.toLowerCase().includes(q)) && (ui.inv.f !== 'low' || p.stock <= S.cfg.lowKg) && (ui.inv.f !== 'out' || p.stock <= 0)).sort((a, b) => a.stock - b.stock);
-  if (ui.inv.page * per >= f.length) ui.inv.page = 0;
-  $('#in-body').innerHTML = f.slice(ui.inv.page * per, (ui.inv.page + 1) * per).map((p) => { const s = sold.get(p.id) || 0, dl = s ? Math.floor(p.stock / (s / 30)) : null; return `<tr><td><b>${esc(p.name)}</b>${p.sampleStock ? '<span class="tag">sample</span>' : ''}</td><td class="r ${p.stock <= 0 ? 'dn' : p.stock <= S.cfg.lowKg ? '' : ''}" style="${p.stock <= S.cfg.lowKg ? 'color:var(--' + (p.stock <= 0 ? 'bad' : 'warn') + ')' : ''}">${num(p.stock)} kg</td><td class="r">${num(s)} kg</td><td class="r">${dl == null ? '<span class="mu">—</span>' : dl}</td><td class="r">${money(val(p))}</td><td style="white-space:nowrap"><input class="in" type="number" step="0.1" placeholder="± kg" data-adjv="${esc(p.id)}" style="width:90px;display:inline-block;min-height:34px;padding:5px 8px" aria-label="Adjust stock of ${esc(p.name)}"> <button class="btn sm" data-adj="${esc(p.id)}">Apply</button></td></tr>`; }).join('') || '<tr><td colspan="6" class="empty">No tracked products here. Give a product a stock level from its edit screen to track it.</td></tr>';
-  pager($('#in-pager'), f.length, ui.inv.page, per, (p) => { ui.inv.page = p; rInventory(); });
-}
+      function soldKg(days) {
+        const from = addDays(today(), -days + 1), m = new Map();
+        orders().filter((o) => counted(o) && o.date >= from).forEach((o) => o.items.forEach((i) => { if (KG[i.size]) m.set(i.h, (m.get(i.h) || 0) + KG[i.size] * i.qty); }));
+        return m;
+      }
+      function rInventory() {
+        const tr = prods().filter((p) => !p.deleted && p.stock != null), sold = soldKg(30), per = 40;
+        const val = (p) => (p.prices['1 kg'] ? +p.prices['1 kg'] : (p.prices['100 g'] ? p.prices['100 g'] * 7.6 : 0)) * Math.max(0, p.stock);
+        $('#in-kpis').innerHTML = [['Tracked products', tr.length.toLocaleString()], ['Low stock', tr.filter((p) => p.stock > 0 && p.stock <= S.cfg.lowKg).length], ['Out of stock', tr.filter((p) => p.stock <= 0).length], ['Stock on hand', num(tr.reduce((s, p) => s + Math.max(0, p.stock), 0)) + ' kg'], ['Value at 1 kg price', money(tr.reduce((s, p) => s + val(p), 0))]].map(([l, v]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${esc(v)}</div></div>`).join('');
+        const q = ui.inv.q.toLowerCase();
+        const f = tr.filter((p) => (!q || p.name.toLowerCase().includes(q)) && (ui.inv.f !== 'low' || p.stock <= S.cfg.lowKg) && (ui.inv.f !== 'out' || p.stock <= 0)).sort((a, b) => a.stock - b.stock);
+        if (ui.inv.page * per >= f.length) ui.inv.page = 0;
+        $('#in-body').innerHTML = f.slice(ui.inv.page * per, (ui.inv.page + 1) * per).map((p) => { const s = sold.get(p.id) || 0, dl = s ? Math.floor(p.stock / (s / 30)) : null; return `<tr><td><b>${esc(p.name)}</b>${p.sampleStock ? '<span class="tag">sample</span>' : ''}</td><td class="r ${p.stock <= 0 ? 'dn' : p.stock <= S.cfg.lowKg ? '' : ''}" style="${p.stock <= S.cfg.lowKg ? 'color:var(--' + (p.stock <= 0 ? 'bad' : 'warn') + ')' : ''}">${num(p.stock)} kg</td><td class="r">${num(s)} kg</td><td class="r">${dl == null ? '<span class="mu">—</span>' : dl}</td><td class="r">${money(val(p))}</td><td style="white-space:nowrap"><input class="in" type="number" step="0.1" placeholder="± kg" data-adjv="${esc(p.id)}" style="width:90px;display:inline-block;min-height:34px;padding:5px 8px" aria-label="Adjust stock of ${esc(p.name)}"> <button class="btn sm" data-adj="${esc(p.id)}">Apply</button></td></tr>`; }).join('') || '<tr><td colspan="6" class="empty">No tracked products here. Give a product a stock level from its edit screen to track it.</td></tr>';
+        pager($('#in-pager'), f.length, ui.inv.page, per, (p) => { ui.inv.page = p; rInventory(); });
+      }
 
-function rCustomers() {
-  const all = customers(), q = ui.cu.q.toLowerCase(), per = 30;
-  const f = all.filter((c) => (!ui.cu.t || c.type === ui.cu.t) && (!q || (c.name + ' ' + (c.email || '') + ' ' + (c.country || '')).toLowerCase().includes(q))).sort((a, b) => b.spent - a.spent);
-  if (ui.cu.page * per >= f.length) ui.cu.page = 0;
-  const rep = all.filter((c) => c.orders > 1).length;
-  $('#cu-lede').textContent = `${all.length} customers · ${all.filter((c) => c.type === 'Wholesale').length} wholesale · ${all.length ? Math.round(rep / all.length * 100) : 0}% have ordered more than once`;
-  $('#cu-body').innerHTML = f.slice(ui.cu.page * per, (ui.cu.page + 1) * per).map((c) => `<tr class="ck" data-cust="${esc((c.email || c.id).toLowerCase())}"><td><b>${esc(c.name)}</b>${sampleTag(c)}<div class="mu" style="font-size:12px">${esc(c.email || '')}</div></td><td>${esc(c.country || '')}</td><td>${esc(c.type || '')}</td><td class="r">${c.orders}</td><td class="r">${money(c.spent)}</td><td>${c.last ? esc(fmtD(c.last)) : '<span class="mu">—</span>'}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">No customers yet. Add one, or create an order.</td></tr>';
-  pager($('#cu-pager'), f.length, ui.cu.page, per, (p) => { ui.cu.page = p; rCustomers(); });
-}
+      function rCustomers() {
+        const all = customers(), q = ui.cu.q.toLowerCase(), per = 30;
+        const f = all.filter((c) => (!ui.cu.t || c.type === ui.cu.t) && (!q || (c.name + ' ' + (c.email || '') + ' ' + (c.country || '')).toLowerCase().includes(q))).sort((a, b) => b.spent - a.spent);
+        if (ui.cu.page * per >= f.length) ui.cu.page = 0;
+        const rep = all.filter((c) => c.orders > 1).length;
+        $('#cu-lede').textContent = `${all.length} customers · ${all.filter((c) => c.type === 'Wholesale').length} wholesale · ${all.length ? Math.round(rep / all.length * 100) : 0}% have ordered more than once`;
+        $('#cu-body').innerHTML = f.slice(ui.cu.page * per, (ui.cu.page + 1) * per).map((c) => `<tr class="ck" data-cust="${esc((c.email || c.id).toLowerCase())}"><td><b>${esc(c.name)}</b>${sampleTag(c)}<div class="mu" style="font-size:12px">${esc(c.email || '')}</div></td><td>${esc(c.country || '')}</td><td>${esc(c.type || '')}</td><td class="r">${c.orders}</td><td class="r">${money(c.spent)}</td><td>${c.last ? esc(fmtD(c.last)) : '<span class="mu">—</span>'}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">No customers yet. Add one, or create an order.</td></tr>';
+        pager($('#cu-pager'), f.length, ui.cu.page, per, (p) => { ui.cu.page = p; rCustomers(); });
+      }
 
-function rWholesale() {
-  const all = inquiries(), open = all.filter((i) => !['Won', 'Lost'].includes(i.stage));
-  const won = all.filter((i) => i.stage === 'Won'), closed = all.filter((i) => ['Won', 'Lost'].includes(i.stage));
-  $('#wh-lede').textContent = 'Bulk orders, private label projects and sample kit requests, from first contact to a decision.';
-  $('#wh-kpis').innerHTML = [['Open inquiries', open.length], ['Open pipeline', money(open.reduce((s, i) => s + (+i.value || 0), 0))], ['Won value', money(won.reduce((s, i) => s + (+i.value || 0), 0))], ['Win rate', closed.length ? Math.round(won.length / closed.length * 100) + '%' : '—']].map(([l, v]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${esc(v)}</div></div>`).join('');
-  $('#pipe').innerHTML = STAGES.map((s) => { const L = all.filter((i) => i.stage === s).sort((a, b) => b.date.localeCompare(a.date)); return `<div class="col"><h3><span>${s}</span><span class="mu">${L.length} · ${money(L.reduce((t, i) => t + (+i.value || 0), 0))}</span></h3>${L.map((i) => `<div class="lead" data-inq="${esc(i.id)}"><b>${esc(i.business || i.name)}</b>${sampleTag(i)}<div>${esc(i.kind)} · ${esc(i.quantity || '')}</div><div class="m">${esc(i.product || '')}</div><div class="m">${money(i.value)} · ${esc(fmtD(i.date))}</div></div>`).join('') || '<div class="mu" style="font-size:13px;padding:6px">None</div>'}</div>`; }).join('');
-}
+      function rWholesale() {
+        const all = inquiries(), open = all.filter((i) => !['Won', 'Lost'].includes(i.stage));
+        const won = all.filter((i) => i.stage === 'Won'), closed = all.filter((i) => ['Won', 'Lost'].includes(i.stage));
+        $('#wh-lede').textContent = 'Bulk orders, private label projects and sample kit requests, from first contact to a decision.';
+        $('#wh-kpis').innerHTML = [['Open inquiries', open.length], ['Open pipeline', money(open.reduce((s, i) => s + (+i.value || 0), 0))], ['Won value', money(won.reduce((s, i) => s + (+i.value || 0), 0))], ['Win rate', closed.length ? Math.round(won.length / closed.length * 100) + '%' : '—']].map(([l, v]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${esc(v)}</div></div>`).join('');
+        $('#pipe').innerHTML = STAGES.map((s) => { const L = all.filter((i) => i.stage === s).sort((a, b) => b.date.localeCompare(a.date)); return `<div class="col"><h3><span>${s}</span><span class="mu">${L.length} · ${money(L.reduce((t, i) => t + (+i.value || 0), 0))}</span></h3>${L.map((i) => `<div class="lead" data-inq="${esc(i.id)}"><b>${esc(i.business || i.name)}</b>${sampleTag(i)}<div>${esc(i.kind)} · ${esc(i.quantity || '')}</div><div class="m">${esc(i.product || '')}</div><div class="m">${money(i.value)} · ${esc(fmtD(i.date))}</div></div>`).join('') || '<div class="mu" style="font-size:13px;padding:6px">None</div>'}</div>`; }).join('');
+      }
 
-function rSettings() { $('#set-low').value = S.cfg.lowKg; }
+      function rSettings() { $('#set-low').value = S.cfg.lowKg; }
 
-/* ---------- dialogs ---------- */
-const ov = $('#ov'), dlg = $('#dlg');
-function openDlg(html, bind) { dlg.innerHTML = html; ov.hidden = false; bind && bind(dlg); const f = dlg.querySelector('input,select,textarea,button'); f && f.focus(); }
-function closeDlg() { ov.hidden = true; dlg.innerHTML = ''; }
-ov.addEventListener('click', (e) => { if (e.target === ov) closeDlg(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !ov.hidden) closeDlg(); });
-function confirmDlg(title, body, label, fn) {
-  openDlg(`<h2>${esc(title)}</h2><p>${esc(body)}</p><div class="acts"><button class="btn" data-x>Cancel</button><button class="btn pri" data-ok style="background:var(--bad);border-color:var(--bad)">${esc(label)}</button></div>`, (d) => { d.querySelector('[data-x]').onclick = closeDlg; d.querySelector('[data-ok]').onclick = async () => { closeDlg(); await fn(); }; });
-}
-const opt = (list, v) => list.map((x) => `<option ${x === v ? 'selected' : ''}>${esc(x)}</option>`).join('');
+      /* ---------- dialogs ---------- */
+      const ov = $('#ov'), dlg = $('#dlg');
+      function openDlg(html, bind) { dlg.innerHTML = html; ov.hidden = false; bind && bind(dlg); const f = dlg.querySelector('input,select,textarea,button'); f && f.focus(); }
+      function closeDlg() { ov.hidden = true; dlg.innerHTML = ''; }
+      ov.addEventListener('click', (e) => { if (e.target === ov) closeDlg(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !ov.hidden) closeDlg(); });
+      function confirmDlg(title, body, label, fn) {
+        openDlg(`<h2>${esc(title)}</h2><p>${esc(body)}</p><div class="acts"><button class="btn" data-x>Cancel</button><button class="btn pri" data-ok style="background:var(--bad);border-color:var(--bad)">${esc(label)}</button></div>`, (d) => { d.querySelector('[data-x]').onclick = closeDlg; d.querySelector('[data-ok]').onclick = async () => { closeDlg(); await fn(); }; });
+      }
+      const opt = (list, v) => list.map((x) => `<option ${x === v ? 'selected' : ''}>${esc(x)}</option>`).join('');
 
-function applyLocal(path, data) {
-  const [col, id] = path.split('/');
-  if (col === 'products') { data ? S.P.set(id, data) : S.P.delete(id); }
-  else if (col === 'settings') { if (data) S.cfg = {lowKg: data.lowKg ?? 2, showSample: true}; }
-  else { const key = {orders: 'O', customers: 'C', inquiries: 'I'}[col]; S[key] = S[key].filter((x) => x.id !== id); if (data) S[key].push({id, ...data}); }
-  render();
-}
-let dirty = false;
-function markDirty() { dirty = true; $('#dbstate').textContent = 'Unsaved changes: download data.json to keep them'; $('#dl').style.outline = '2px solid #f6c76b'; }
-async function save(path, data, okMsg) { applyLocal(path, data); markDirty(); okMsg && toast(okMsg); return true; }
-async function remove(path, okMsg) { applyLocal(path, null); markDirty(); okMsg && toast(okMsg); return true; }
-const productRecord = (p) => ({name: p.name, brand: p.brand || '', segment: p.segment, line: p.line || '', prices: p.prices || {}, status: p.status, stock: p.stock ?? null, deleted: !!p.deleted, desc: p.desc || '', updated: new Date().toISOString(), ...(p.isNew ? {created: p.created || new Date().toISOString()} : {})});
-const realStock = (p) => { const o = S.P.get(p.id); return o && o.stock != null ? o.stock : null; };
+      function applyLocal(path, data) {
+        const [col, id] = path.split('/');
+        if (col === 'products') { data ? S.P.set(id, data) : S.P.delete(id); }
+        else if (col === 'settings') { if (data) S.cfg = { lowKg: data.lowKg ?? 2, showSample: true }; }
+        else { const key = { orders: 'O', customers: 'C', inquiries: 'I' }[col]; S[key] = S[key].filter((x) => x.id !== id); if (data) S[key].push({ id, ...data }); }
+        render();
+      }
+      let dirty = false;
+      function markDirty() { dirty = true; $('#dbstate').textContent = 'Unsaved changes: download data.json to keep them'; $('#dl').style.outline = '2px solid #f6c76b'; }
+      async function save(path, data, okMsg) { applyLocal(path, data); markDirty(); okMsg && toast(okMsg); return true; }
+      async function remove(path, okMsg) { applyLocal(path, null); markDirty(); okMsg && toast(okMsg); return true; }
+      const productRecord = (p) => ({ name: p.name, brand: p.brand || '', segment: p.segment, line: p.line || '', prices: p.prices || {}, status: p.status, stock: p.stock ?? null, deleted: !!p.deleted, desc: p.desc || '', updated: new Date().toISOString(), ...(p.isNew ? { created: p.created || new Date().toISOString() } : {}) });
+      const realStock = (p) => { const o = S.P.get(p.id); return o && o.stock != null ? o.stock : null; };
 
-function productDlg(p) {
-  const isNew = !p; p = p || {id: '', name: '', brand: '', segment: 'Designer', line: 'Fragrance Oils', prices: {}, status: 'active', stock: null, isNew: true};
-  const unit = p.prices && p.prices.Unit != null;
-  openDlg(`<h2>${isNew ? 'Add product' : 'Edit product'}</h2>
+      function productDlg(p) {
+        const isNew = !p; p = p || { id: '', name: '', brand: '', segment: 'Designer', line: 'Fragrance Oils', prices: {}, status: 'active', stock: null, isNew: true };
+        const unit = p.prices && p.prices.Unit != null;
+        openDlg(`<h2>${isNew ? 'Add product' : 'Edit product'}</h2>
   <div class="fg"><label>Name<input class="in" name="name" required value="${esc(p.name)}"></label><label>Named after (brand)<input class="in" name="brand" value="${esc(p.brand)}"></label></div>
   <div class="fg"><label>Kind of house<select class="in" name="segment">${opt(SEGS, p.segment)}</select></label><label>Line<input class="in" name="line" value="${esc(p.line)}"></label><label>Status<select class="in" name="status"><option value="active" ${p.status === 'active' ? 'selected' : ''}>Active</option><option value="draft" ${p.status !== 'active' ? 'selected' : ''}>Draft</option></select></label></div>
   <div class="fg"><label>Priced by<select class="in" name="mode"><option value="size" ${unit ? '' : 'selected'}>Size (100 g to 5 kg)</option><option value="unit" ${unit ? 'selected' : ''}>Single price</option></select></label><label>Stock on hand, kg<input class="in" name="stock" type="number" step="0.1" min="0" value="${realStock(p) ?? (isNew ? '' : '')}" placeholder="${p.sampleStock ? 'sample: ' + num(p.stock) : 'not tracked'}"></label></div>
@@ -457,35 +1272,35 @@ function productDlg(p) {
   <div class="fg" id="pu" hidden><label>Price, $<input class="in" type="number" min="0" step="0.01" data-size="Unit" value="${p.prices.Unit ?? ''}"></label></div>
   <label class="fg" style="display:block"><span class="mu" style="font-size:13px">Notes</span><textarea class="in" name="desc" rows="2">${esc(p.desc || '')}</textarea></label>
   <div class="acts">${isNew ? '' : '<button class="btn dan grow" data-del>Delete</button>'}<button class="btn" data-x>Cancel</button><button class="btn pri" data-save>${isNew ? 'Add product' : 'Save changes'}</button></div>`, (d) => {
-    const mode = d.querySelector('[name=mode]'); const sync = () => { d.querySelector('#pz').hidden = mode.value !== 'size'; d.querySelector('#pu').hidden = mode.value !== 'unit'; }; mode.onchange = sync; sync();
-    d.querySelector('#fill').onclick = () => { const b = +d.querySelector('[data-size="100 g"]').value; if (!b) { toast('Enter the 100 g price first.'); return; } SIZES.forEach((s, i) => { if (i) d.querySelector(`[data-size="${s}"]`).value = Math.round(b * RATIO[i]); }); };
-    d.querySelector('[data-x]').onclick = closeDlg;
-    const del = d.querySelector('[data-del]'); if (del) del.onclick = () => { closeDlg(); deleteProducts([p.id]); };
-    d.querySelector('[data-save]').onclick = async () => {
-      const name = d.querySelector('[name=name]').value.trim(); if (!name) { toast('Give the product a name.'); return; }
-      const prices = {}; (mode.value === 'size' ? SIZES : ['Unit']).forEach((s) => { const v = d.querySelector(`[data-size="${s}"]`).value; if (v !== '') prices[s] = +v; });
-      const sv = d.querySelector('[name=stock]').value;
-      const rec = {...p, name, brand: d.querySelector('[name=brand]').value.trim(), segment: d.querySelector('[name=segment]').value, line: d.querySelector('[name=line]').value.trim(), status: d.querySelector('[name=status]').value, prices, stock: sv === '' ? null : +sv, desc: d.querySelector('[name=desc]').value.trim(), deleted: false};
-      const id = p.id || 'new-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) + '-' + Date.now().toString(36);
-      if (await save('products/' + id, productRecord(rec), isNew ? 'Product added' : 'Product saved')) closeDlg();
-    };
-  });
-}
-async function deleteProducts(ids) {
-  const pm = prodMap();
-  confirmDlg(ids.length > 1 ? `Delete ${ids.length} products?` : `Delete ${pm.get(ids[0])?.name || 'product'}?`, 'Deleted products leave the catalogue and can be brought back from the Deleted filter on Products.', 'Delete', async () => {
-    let ok = 0;
-    for (const id of ids) { const p = pm.get(id); if (!p) continue; if (await save('products/' + id, productRecord({...p, stock: realStock(p), deleted: true}))) ok++; }
-    ui.pr.sel.clear(); toast(`${ok} product${ok === 1 ? '' : 's'} deleted`);
-  });
-}
+          const mode = d.querySelector('[name=mode]'); const sync = () => { d.querySelector('#pz').hidden = mode.value !== 'size'; d.querySelector('#pu').hidden = mode.value !== 'unit'; }; mode.onchange = sync; sync();
+          d.querySelector('#fill').onclick = () => { const b = +d.querySelector('[data-size="100 g"]').value; if (!b) { toast('Enter the 100 g price first.'); return; } SIZES.forEach((s, i) => { if (i) d.querySelector(`[data-size="${s}"]`).value = Math.round(b * RATIO[i]); }); };
+          d.querySelector('[data-x]').onclick = closeDlg;
+          const del = d.querySelector('[data-del]'); if (del) del.onclick = () => { closeDlg(); deleteProducts([p.id]); };
+          d.querySelector('[data-save]').onclick = async () => {
+            const name = d.querySelector('[name=name]').value.trim(); if (!name) { toast('Give the product a name.'); return; }
+            const prices = {}; (mode.value === 'size' ? SIZES : ['Unit']).forEach((s) => { const v = d.querySelector(`[data-size="${s}"]`).value; if (v !== '') prices[s] = +v; });
+            const sv = d.querySelector('[name=stock]').value;
+            const rec = { ...p, name, brand: d.querySelector('[name=brand]').value.trim(), segment: d.querySelector('[name=segment]').value, line: d.querySelector('[name=line]').value.trim(), status: d.querySelector('[name=status]').value, prices, stock: sv === '' ? null : +sv, desc: d.querySelector('[name=desc]').value.trim(), deleted: false };
+            const id = p.id || 'new-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) + '-' + Date.now().toString(36);
+            if (await save('products/' + id, productRecord(rec), isNew ? 'Product added' : 'Product saved')) closeDlg();
+          };
+        });
+      }
+      async function deleteProducts(ids) {
+        const pm = prodMap();
+        confirmDlg(ids.length > 1 ? `Delete ${ids.length} products?` : `Delete ${pm.get(ids[0])?.name || 'product'}?`, 'Deleted products leave the catalogue and can be brought back from the Deleted filter on Products.', 'Delete', async () => {
+          let ok = 0;
+          for (const id of ids) { const p = pm.get(id); if (!p) continue; if (await save('products/' + id, productRecord({ ...p, stock: realStock(p), deleted: true }))) ok++; }
+          ui.pr.sel.clear(); toast(`${ok} product${ok === 1 ? '' : 's'} deleted`);
+        });
+      }
 
-function orderDlg(o) {
-  const isNew = !o, ro = false;
-  o = o ? JSON.parse(JSON.stringify(o)) : {id: '', number: nextNumber(), date: today(), customer: '', email: '', country: '', channel: 'Online store', items: [], discount: 0, shipping: 0, status: 'Pending', payment: 'PayPal', notes: ''};
-  if (!o.items.length) o.items.push({h: '', n: '', size: '100 g', qty: 1, price: 0});
-  const pm = prodMap();
-  openDlg(`<h2>${isNew ? 'New order' : 'Order #' + esc(o.number)}${ro ? '<span class="tag">sample, read only</span>' : ''}</h2>
+      function orderDlg(o) {
+        const isNew = !o, ro = false;
+        o = o ? JSON.parse(JSON.stringify(o)) : { id: '', number: nextNumber(), date: today(), customer: '', email: '', country: '', channel: 'Online store', items: [], discount: 0, shipping: 0, status: 'Pending', payment: 'PayPal', notes: '' };
+        if (!o.items.length) o.items.push({ h: '', n: '', size: '100 g', qty: 1, price: 0 });
+        const pm = prodMap();
+        openDlg(`<h2>${isNew ? 'New order' : 'Order #' + esc(o.number)}${ro ? '<span class="tag">sample, read only</span>' : ''}</h2>
   <div class="fg"><label>Customer<input class="in" name="customer" list="custlist" value="${esc(o.customer)}"></label><label>Email<input class="in" name="email" type="email" value="${esc(o.email)}"></label><label>Country<input class="in" name="country" value="${esc(o.country)}"></label></div>
   <div class="fg"><label>Date<input class="in" name="date" type="date" value="${esc(o.date)}"></label><label>Channel<select class="in" name="channel">${opt(['Online store', 'Wholesale', 'Sample kit'], o.channel)}</select></label><label>Status<select class="in" name="status">${opt(STATUSES, o.status)}</select></label><label>Payment<select class="in" name="payment">${opt(['PayPal', 'Card', 'Bank transfer', 'Cash'], o.payment)}</select></label></div>
   <h3 style="font-family:var(--sans);font-size:14px;margin:6px 0">Items</h3><div id="items"></div><button class="btn sm" id="addItem" type="button">Add item</button>
@@ -494,168 +1309,169 @@ function orderDlg(o) {
   <div class="tot" id="tot"></div>
   <div class="acts">${!isNew && !ro ? '<button class="btn dan grow" data-del>Delete order</button>' : ''}<button class="btn" data-x>${ro ? 'Close' : 'Cancel'}</button>${ro ? '' : `<button class="btn pri" data-save>${isNew ? 'Create order' : 'Save changes'}</button>`}</div>
   <datalist id="custlist">${customers().slice(0, 300).map((c) => `<option value="${esc(c.name)}">`).join('')}</datalist>`, (d) => {
-    const box = d.querySelector('#items');
-    const drawItems = () => {
-      box.innerHTML = o.items.map((i, k) => { const p = pm.get(i.h); const sizes = p ? Object.keys(p.prices).length ? Object.keys(p.prices) : SIZES : SIZES; return `<div class="li" data-k="${k}"><input class="in" list="prodlist" placeholder="Product" value="${esc(i.n)}" data-f="n" aria-label="Product"><select class="in" data-f="size" aria-label="Size">${opt([...new Set([...sizes, i.size])], i.size)}</select><input class="in" type="number" min="1" value="${i.qty}" data-f="qty" aria-label="Quantity"><input class="in" type="number" min="0" step="0.01" value="${i.price}" data-f="price" aria-label="Unit price"><button class="btn sm" data-rm="${k}" type="button" aria-label="Remove item">✕</button></div>`; }).join('');
-      tot();
-    };
-    const tot = () => { const sub = o.items.reduce((s, i) => s + (+i.qty || 0) * (+i.price || 0), 0); const dis = +d.querySelector('[name=discount]').value || 0, sh = +d.querySelector('[name=shipping]').value || 0; d.querySelector('#tot').innerHTML = `<span class="mu">Subtotal</span><span>${money2(sub)}</span><span class="mu">Discount</span><span>−${money2(dis)}</span><span class="mu">Shipping</span><span>${money2(sh)}</span><b>Total</b><b>${money2(sub - dis + sh)}</b>`; };
-    box.addEventListener('change', (e) => {
-      const row = e.target.closest('.li'); if (!row) return; const i = o.items[+row.dataset.k], f = e.target.dataset.f;
-      if (f === 'n') { i.n = e.target.value; const p = prods().find((x) => x.name === i.n && !x.deleted); i.h = p ? p.id : ''; if (p) { const ks = Object.keys(p.prices); if (ks.length && !ks.includes(i.size)) i.size = ks[0]; i.price = p.prices[i.size] ?? i.price; } drawItems(); }
-      else if (f === 'size') { i.size = e.target.value; const p = pm.get(i.h); if (p && p.prices[i.size] != null) i.price = p.prices[i.size]; drawItems(); }
-      else { i[f] = +e.target.value; tot(); }
-    });
-    box.addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (b) { o.items.splice(+b.dataset.rm, 1); if (!o.items.length) o.items.push({h: '', n: '', size: '100 g', qty: 1, price: 0}); drawItems(); } });
-    d.querySelector('#addItem').onclick = () => { o.items.push({h: '', n: '', size: '100 g', qty: 1, price: 0}); drawItems(); };
-    d.querySelectorAll('[name=discount],[name=shipping]').forEach((x) => x.oninput = tot);
-    drawItems();
-    if (ro) d.querySelectorAll('input,select,textarea,#addItem,[data-rm]').forEach((x) => x.disabled = true);
-    d.querySelector('[data-x]').onclick = closeDlg;
-    const del = d.querySelector('[data-del]'); if (del) del.onclick = () => confirmDlg(`Delete order #${o.number}?`, 'This removes the order for good. Stock taken by it is not put back.', 'Delete order', () => remove('orders/' + o.id, 'Order deleted'));
-    const sv = d.querySelector('[data-save]'); if (sv) sv.onclick = async () => {
-      const g = (n) => d.querySelector(`[name=${n}]`).value;
-      const items = o.items.filter((i) => i.n.trim() && i.qty > 0).map((i) => ({h: i.h || '', n: i.n.trim(), size: i.size, qty: +i.qty, price: +i.price || 0}));
-      if (!g('customer').trim()) { toast('Add the customer\'s name.'); return; }
-      if (!items.length) { toast('Add at least one item.'); return; }
-      const sub = items.reduce((s, i) => s + i.qty * i.price, 0), dis = +g('discount') || 0, sh = +g('shipping') || 0;
-      const rec = {number: o.number, date: g('date') || today(), customer: g('customer').trim(), email: g('email').trim(), country: g('country').trim(), channel: g('channel'), status: g('status'), payment: g('payment'), items, subtotal: sub, discount: dis, shipping: sh, total: Math.round((sub - dis + sh) * 100) / 100, notes: g('notes').trim(), updated: new Date().toISOString()};
-      const id = o.id || 'o' + rec.number + '-' + Date.now().toString(36);
-      if (!(await save('orders/' + id, rec, isNew ? `Order #${rec.number} created` : 'Order saved'))) return;
-      if (isNew) await takeStock(items);
-      closeDlg();
-    };
-  });
-}
-function nextNumber() { const n = orders().reduce((m, o) => Math.max(m, +o.number || 0), 1000); return n + 1; }
-async function takeStock(items) {
-  const pm = prodMap(), used = new Map();
-  items.forEach((i) => { if (i.h && KG[i.size]) used.set(i.h, (used.get(i.h) || 0) + KG[i.size] * i.qty); });
-  for (const [h, kg] of used) { const p = pm.get(h); const cur = p && realStock(p); if (cur == null) continue; await save('products/' + h, productRecord({...p, stock: Math.round((cur - kg) * 100) / 100})); }
-}
+          const box = d.querySelector('#items');
+          const drawItems = () => {
+            box.innerHTML = o.items.map((i, k) => { const p = pm.get(i.h); const sizes = p ? Object.keys(p.prices).length ? Object.keys(p.prices) : SIZES : SIZES; return `<div class="li" data-k="${k}"><input class="in" list="prodlist" placeholder="Product" value="${esc(i.n)}" data-f="n" aria-label="Product"><select class="in" data-f="size" aria-label="Size">${opt([...new Set([...sizes, i.size])], i.size)}</select><input class="in" type="number" min="1" value="${i.qty}" data-f="qty" aria-label="Quantity"><input class="in" type="number" min="0" step="0.01" value="${i.price}" data-f="price" aria-label="Unit price"><button class="btn sm" data-rm="${k}" type="button" aria-label="Remove item">✕</button></div>`; }).join('');
+            tot();
+          };
+          const tot = () => { const sub = o.items.reduce((s, i) => s + (+i.qty || 0) * (+i.price || 0), 0); const dis = +d.querySelector('[name=discount]').value || 0, sh = +d.querySelector('[name=shipping]').value || 0; d.querySelector('#tot').innerHTML = `<span class="mu">Subtotal</span><span>${money2(sub)}</span><span class="mu">Discount</span><span>−${money2(dis)}</span><span class="mu">Shipping</span><span>${money2(sh)}</span><b>Total</b><b>${money2(sub - dis + sh)}</b>`; };
+          box.addEventListener('change', (e) => {
+            const row = e.target.closest('.li'); if (!row) return; const i = o.items[+row.dataset.k], f = e.target.dataset.f;
+            if (f === 'n') { i.n = e.target.value; const p = prods().find((x) => x.name === i.n && !x.deleted); i.h = p ? p.id : ''; if (p) { const ks = Object.keys(p.prices); if (ks.length && !ks.includes(i.size)) i.size = ks[0]; i.price = p.prices[i.size] ?? i.price; } drawItems(); }
+            else if (f === 'size') { i.size = e.target.value; const p = pm.get(i.h); if (p && p.prices[i.size] != null) i.price = p.prices[i.size]; drawItems(); }
+            else { i[f] = +e.target.value; tot(); }
+          });
+          box.addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (b) { o.items.splice(+b.dataset.rm, 1); if (!o.items.length) o.items.push({ h: '', n: '', size: '100 g', qty: 1, price: 0 }); drawItems(); } });
+          d.querySelector('#addItem').onclick = () => { o.items.push({ h: '', n: '', size: '100 g', qty: 1, price: 0 }); drawItems(); };
+          d.querySelectorAll('[name=discount],[name=shipping]').forEach((x) => x.oninput = tot);
+          drawItems();
+          if (ro) d.querySelectorAll('input,select,textarea,#addItem,[data-rm]').forEach((x) => x.disabled = true);
+          d.querySelector('[data-x]').onclick = closeDlg;
+          const del = d.querySelector('[data-del]'); if (del) del.onclick = () => confirmDlg(`Delete order #${o.number}?`, 'This removes the order for good. Stock taken by it is not put back.', 'Delete order', () => remove('orders/' + o.id, 'Order deleted'));
+          const sv = d.querySelector('[data-save]'); if (sv) sv.onclick = async () => {
+            const g = (n) => d.querySelector(`[name=${n}]`).value;
+            const items = o.items.filter((i) => i.n.trim() && i.qty > 0).map((i) => ({ h: i.h || '', n: i.n.trim(), size: i.size, qty: +i.qty, price: +i.price || 0 }));
+            if (!g('customer').trim()) { toast('Add the customer\'s name.'); return; }
+            if (!items.length) { toast('Add at least one item.'); return; }
+            const sub = items.reduce((s, i) => s + i.qty * i.price, 0), dis = +g('discount') || 0, sh = +g('shipping') || 0;
+            const rec = { number: o.number, date: g('date') || today(), customer: g('customer').trim(), email: g('email').trim(), country: g('country').trim(), channel: g('channel'), status: g('status'), payment: g('payment'), items, subtotal: sub, discount: dis, shipping: sh, total: Math.round((sub - dis + sh) * 100) / 100, notes: g('notes').trim(), updated: new Date().toISOString() };
+            const id = o.id || 'o' + rec.number + '-' + Date.now().toString(36);
+            if (!(await save('orders/' + id, rec, isNew ? `Order #${rec.number} created` : 'Order saved'))) return;
+            if (isNew) await takeStock(items);
+            closeDlg();
+          };
+        });
+      }
+      function nextNumber() { const n = orders().reduce((m, o) => Math.max(m, +o.number || 0), 1000); return n + 1; }
+      async function takeStock(items) {
+        const pm = prodMap(), used = new Map();
+        items.forEach((i) => { if (i.h && KG[i.size]) used.set(i.h, (used.get(i.h) || 0) + KG[i.size] * i.qty); });
+        for (const [h, kg] of used) { const p = pm.get(h); const cur = p && realStock(p); if (cur == null) continue; await save('products/' + h, productRecord({ ...p, stock: Math.round((cur - kg) * 100) / 100 })); }
+      }
 
-function custDlg(key) {
-  const c = key ? customers().find((x) => (x.email || x.id).toLowerCase() === key) : null;
-  const isNew = !c, ro = false, canEdit = !ro && (!c || !c.derived || true);
-  const his = c ? orders().filter((o) => (o.email || o.customer).toLowerCase() === key || (o.email || '').toLowerCase() === key) : [];
-  const v = c || {name: '', email: '', phone: '', country: '', type: 'Retail', notes: ''};
-  openDlg(`<h2>${isNew ? 'Add customer' : esc(v.name)}${ro ? '<span class="tag">sample, read only</span>' : ''}</h2>
+      function custDlg(key) {
+        const c = key ? customers().find((x) => (x.email || x.id).toLowerCase() === key) : null;
+        const isNew = !c, ro = false, canEdit = !ro && (!c || !c.derived || true);
+        const his = c ? orders().filter((o) => (o.email || o.customer).toLowerCase() === key || (o.email || '').toLowerCase() === key) : [];
+        const v = c || { name: '', email: '', phone: '', country: '', type: 'Retail', notes: '' };
+        openDlg(`<h2>${isNew ? 'Add customer' : esc(v.name)}${ro ? '<span class="tag">sample, read only</span>' : ''}</h2>
   <div class="fg"><label>Name<input class="in" name="name" value="${esc(v.name)}"></label><label>Email<input class="in" name="email" type="email" value="${esc(v.email || '')}"></label><label>Phone or WhatsApp<input class="in" name="phone" value="${esc(v.phone || '')}"></label></div>
   <div class="fg"><label>Country<input class="in" name="country" value="${esc(v.country || '')}"></label><label>Type<select class="in" name="type">${opt(['Retail', 'Wholesale'], v.type)}</select></label></div>
   <label style="display:block"><span class="mu" style="font-size:13px">Notes</span><textarea class="in" name="notes" rows="2">${esc(v.notes || '')}</textarea></label>
   ${c ? `<h3 style="font-family:var(--sans);font-size:14px;margin:14px 0 6px">${his.length} orders · ${money(c.spent)} spent</h3><div class="scroll" style="max-height:220px;overflow:auto"><table><tbody>${his.map((o) => `<tr><td>#${esc(o.number)}</td><td>${esc(fmtD(o.date))}</td><td>${pill(o.status)}</td><td class="r">${money(o.total)}</td></tr>`).join('')}</tbody></table></div>` : ''}
   <div class="acts">${c && !ro && !c.derived ? '<button class="btn dan grow" data-del>Delete customer</button>' : ''}<button class="btn" data-x>${ro ? 'Close' : 'Cancel'}</button>${ro ? '' : '<button class="btn pri" data-save>Save</button>'}</div>`, (d) => {
-    if (ro) d.querySelectorAll('input,select,textarea').forEach((x) => x.disabled = true);
-    d.querySelector('[data-x]').onclick = closeDlg;
-    const del = d.querySelector('[data-del]'); if (del) del.onclick = () => confirmDlg(`Delete ${v.name}?`, 'This removes the customer record. Their orders stay.', 'Delete', () => remove('customers/' + c.id, 'Customer deleted'));
-    const sv = d.querySelector('[data-save]'); if (sv) sv.onclick = async () => {
-      const g = (n) => d.querySelector(`[name=${n}]`).value.trim();
-      if (!g('name')) { toast('Add a name.'); return; }
-      const id = c && !c.derived ? c.id : 'c' + Date.now().toString(36);
-      if (await save('customers/' + id, {name: g('name'), email: g('email'), phone: g('phone'), country: g('country'), type: d.querySelector('[name=type]').value, notes: g('notes'), updated: new Date().toISOString()}, 'Customer saved')) closeDlg();
-    };
-  });
-}
+          if (ro) d.querySelectorAll('input,select,textarea').forEach((x) => x.disabled = true);
+          d.querySelector('[data-x]').onclick = closeDlg;
+          const del = d.querySelector('[data-del]'); if (del) del.onclick = () => confirmDlg(`Delete ${v.name}?`, 'This removes the customer record. Their orders stay.', 'Delete', () => remove('customers/' + c.id, 'Customer deleted'));
+          const sv = d.querySelector('[data-save]'); if (sv) sv.onclick = async () => {
+            const g = (n) => d.querySelector(`[name=${n}]`).value.trim();
+            if (!g('name')) { toast('Add a name.'); return; }
+            const id = c && !c.derived ? c.id : 'c' + Date.now().toString(36);
+            if (await save('customers/' + id, { name: g('name'), email: g('email'), phone: g('phone'), country: g('country'), type: d.querySelector('[name=type]').value, notes: g('notes'), updated: new Date().toISOString() }, 'Customer saved')) closeDlg();
+          };
+        });
+      }
 
-function inqDlg(id) {
-  const i = id ? inquiries().find((x) => x.id === id) : null, isNew = !i, ro = false;
-  const v = i || {date: today(), name: '', business: '', email: '', country: '', kind: 'Bulk order', product: '', quantity: '', value: '', stage: 'New', notes: ''};
-  openDlg(`<h2>${isNew ? 'Add inquiry' : esc(v.business || v.name)}${ro ? '<span class="tag">sample, read only</span>' : ''}</h2>
+      function inqDlg(id) {
+        const i = id ? inquiries().find((x) => x.id === id) : null, isNew = !i, ro = false;
+        const v = i || { date: today(), name: '', business: '', email: '', country: '', kind: 'Bulk order', product: '', quantity: '', value: '', stage: 'New', notes: '' };
+        openDlg(`<h2>${isNew ? 'Add inquiry' : esc(v.business || v.name)}${ro ? '<span class="tag">sample, read only</span>' : ''}</h2>
   <div class="fg"><label>Contact name<input class="in" name="name" value="${esc(v.name)}"></label><label>Business or brand<input class="in" name="business" value="${esc(v.business)}"></label><label>Email<input class="in" name="email" value="${esc(v.email)}"></label></div>
   <div class="fg"><label>Country<input class="in" name="country" value="${esc(v.country)}"></label><label>Kind<select class="in" name="kind">${opt(['Bulk order', 'Private label', 'Sample kit'], v.kind)}</select></label><label>Stage<select class="in" name="stage">${opt(STAGES, v.stage)}</select></label><label>Date<input class="in" type="date" name="date" value="${esc(v.date)}"></label></div>
   <div class="fg"><label>Product or scent direction<input class="in" name="product" list="prodlist" value="${esc(v.product)}"></label><label>Quantity<input class="in" name="quantity" value="${esc(v.quantity)}"></label><label>Estimated value, $<input class="in" type="number" min="0" name="value" value="${esc(v.value)}"></label></div>
   <label style="display:block"><span class="mu" style="font-size:13px">Notes</span><textarea class="in" name="notes" rows="3">${esc(v.notes)}</textarea></label>
   <div class="acts">${!isNew && !ro ? '<button class="btn dan grow" data-del>Delete</button>' : ''}<button class="btn" data-x>${ro ? 'Close' : 'Cancel'}</button>${ro ? '' : '<button class="btn pri" data-save>Save</button>'}</div>`, (d) => {
-    if (ro) d.querySelectorAll('input,select,textarea').forEach((x) => x.disabled = true);
-    d.querySelector('[data-x]').onclick = closeDlg;
-    const del = d.querySelector('[data-del]'); if (del) del.onclick = () => confirmDlg('Delete this inquiry?', 'It will be removed from the pipeline for good.', 'Delete', () => remove('inquiries/' + i.id, 'Inquiry deleted'));
-    const sv = d.querySelector('[data-save]'); if (sv) sv.onclick = async () => {
-      const g = (n) => d.querySelector(`[name=${n}]`).value.trim();
-      if (!g('name') && !g('business')) { toast('Add a contact or business name.'); return; }
-      const rec = {date: g('date') || today(), name: g('name'), business: g('business'), email: g('email'), country: g('country'), kind: g('kind'), stage: g('stage'), product: g('product'), quantity: g('quantity'), value: +g('value') || 0, notes: g('notes'), updated: new Date().toISOString()};
-      if (await save('inquiries/' + (i ? i.id : 'q' + Date.now().toString(36)), rec, 'Inquiry saved')) closeDlg();
-    };
-  });
-}
+          if (ro) d.querySelectorAll('input,select,textarea').forEach((x) => x.disabled = true);
+          d.querySelector('[data-x]').onclick = closeDlg;
+          const del = d.querySelector('[data-del]'); if (del) del.onclick = () => confirmDlg('Delete this inquiry?', 'It will be removed from the pipeline for good.', 'Delete', () => remove('inquiries/' + i.id, 'Inquiry deleted'));
+          const sv = d.querySelector('[data-save]'); if (sv) sv.onclick = async () => {
+            const g = (n) => d.querySelector(`[name=${n}]`).value.trim();
+            if (!g('name') && !g('business')) { toast('Add a contact or business name.'); return; }
+            const rec = { date: g('date') || today(), name: g('name'), business: g('business'), email: g('email'), country: g('country'), kind: g('kind'), stage: g('stage'), product: g('product'), quantity: g('quantity'), value: +g('value') || 0, notes: g('notes'), updated: new Date().toISOString() };
+            if (await save('inquiries/' + (i ? i.id : 'q' + Date.now().toString(36)), rec, 'Inquiry saved')) closeDlg();
+          };
+        });
+      }
 
-/* ---------- csv ---------- */
-function csv(rows, cols) { const q = (v) => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }; return [cols.join(','), ...rows.map((r) => cols.map((c) => q(r[c])).join(','))].join('\n'); }
-async function copy(text, what) { try { await navigator.clipboard.writeText(text); toast(what + ' copied as CSV'); } catch (e) { toast('Your browser blocked copying.'); } }
-const EXP = {
-  orders: () => csv(orders().map((o) => ({...o, items: o.items.map((i) => `${i.qty} x ${i.n} (${i.size})`).join('; '), sample: o.sample ? 'yes' : ''})), ['number', 'date', 'customer', 'email', 'country', 'channel', 'status', 'payment', 'items', 'subtotal', 'discount', 'shipping', 'total', 'sample']),
-  products: () => csv(prods().filter((p) => !p.deleted).map((p) => ({...p, ...Object.fromEntries(SIZES.map((s) => [s, p.prices[s] ?? ''])), unit: p.prices.Unit ?? ''})), ['id', 'name', 'brand', 'segment', 'line', 'status', ...SIZES, 'unit', 'stock']),
-  customers: () => csv(customers(), ['name', 'email', 'country', 'type', 'orders', 'spent', 'last']),
-  inquiries: () => csv(inquiries(), ['date', 'name', 'business', 'email', 'country', 'kind', 'product', 'quantity', 'value', 'stage'])
-};
+      /* ---------- csv ---------- */
+      function csv(rows, cols) { const q = (v) => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }; return [cols.join(','), ...rows.map((r) => cols.map((c) => q(r[c])).join(','))].join('\n'); }
+      async function copy(text, what) { try { await navigator.clipboard.writeText(text); toast(what + ' copied as CSV'); } catch (e) { toast('Your browser blocked copying.'); } }
+      const EXP = {
+        orders: () => csv(orders().map((o) => ({ ...o, items: o.items.map((i) => `${i.qty} x ${i.n} (${i.size})`).join('; '), sample: o.sample ? 'yes' : '' })), ['number', 'date', 'customer', 'email', 'country', 'channel', 'status', 'payment', 'items', 'subtotal', 'discount', 'shipping', 'total', 'sample']),
+        products: () => csv(prods().filter((p) => !p.deleted).map((p) => ({ ...p, ...Object.fromEntries(SIZES.map((s) => [s, p.prices[s] ?? ''])), unit: p.prices.Unit ?? '' })), ['id', 'name', 'brand', 'segment', 'line', 'status', ...SIZES, 'unit', 'stock']),
+        customers: () => csv(customers(), ['name', 'email', 'country', 'type', 'orders', 'spent', 'last']),
+        inquiries: () => csv(inquiries(), ['date', 'name', 'business', 'email', 'country', 'kind', 'product', 'quantity', 'value', 'stage'])
+      };
 
-/* ---------- events ---------- */
-$('#period').onchange = rOverview;
-$('#set-save').onclick = () => { const v = +$('#set-low').value; if (v < 0 || isNaN(v)) { toast('Enter a number of kilograms.'); return; } saveCfg({...S.cfg, lowKg: v}, 'Saved'); };
-async function saveCfg(c, msg) { S.cfg = c; render(); if (S.cfgLoaded) await save('settings/app', {lowKg: c.lowKg, showSample: true}, msg); }
-$$('[data-exp]').forEach((b) => b.onclick = () => copy(EXP[b.dataset.exp](), b.dataset.exp[0].toUpperCase() + b.dataset.exp.slice(1)));
-$('#or-csv').onclick = () => copy(EXP.orders(), 'Orders');
-$('#newOrder').onclick = () => orderDlg();
-$('#newProd').onclick = () => productDlg();
-$('#newCust').onclick = () => custDlg();
-$('#newInq').onclick = () => inqDlg();
-const deb = (fn) => { let t; return (e) => { clearTimeout(t); t = setTimeout(() => fn(e), 180); }; };
-$('#or-q').oninput = deb((e) => { ui.or.q = e.target.value.trim(); ui.or.page = 0; rOrders(); });
-$('#or-st').innerHTML += STATUSES.map((s) => `<option>${s}</option>`).join('');
-$('#or-st').onchange = (e) => { ui.or.st = e.target.value; ui.or.page = 0; rOrders(); };
-$('#or-ch').onchange = (e) => { ui.or.ch = e.target.value; ui.or.page = 0; rOrders(); };
-$('#pr-q').oninput = deb((e) => { ui.pr.q = e.target.value.trim(); ui.pr.page = 0; rProducts(); });
-$('#pr-seg').innerHTML += SEGS.map((s) => `<option>${s}</option>`).join('');
-$('#pr-seg').onchange = (e) => { ui.pr.seg = e.target.value; ui.pr.page = 0; rProducts(); };
-$('#pr-st').onchange = (e) => { ui.pr.st = e.target.value; ui.pr.page = 0; ui.pr.sel.clear(); rProducts(); };
-$('#pr-all').onchange = (e) => { filteredProducts().slice(ui.pr.page * 50, (ui.pr.page + 1) * 50).forEach((p) => e.target.checked ? ui.pr.sel.add(p.id) : ui.pr.sel.delete(p.id)); rProducts(); };
-$('#pr-bulk').onclick = () => deleteProducts([...ui.pr.sel]);
-$('#in-q').oninput = deb((e) => { ui.inv.q = e.target.value.trim(); ui.inv.page = 0; rInventory(); });
-$('#in-f').onchange = (e) => { ui.inv.f = e.target.value; ui.inv.page = 0; rInventory(); };
-$('#cu-q').oninput = deb((e) => { ui.cu.q = e.target.value.trim(); ui.cu.page = 0; rCustomers(); });
-$('#cu-t').onchange = (e) => { ui.cu.t = e.target.value; ui.cu.page = 0; rCustomers(); };
-document.addEventListener('click', (e) => {
-  const t = e.target;
-  const ord = t.closest('[data-order]'); if (ord) { const o = orders().find((x) => x.id === ord.dataset.order); if (o) orderDlg(o); return; }
-  const go = t.closest('[data-go]'); if (go) { ui.or.st = go.dataset.go; $('#or-st').value = ui.or.st; }
-  const lo = t.closest('[data-low]'); if (lo) { ui.inv.f = 'low'; $('#in-f').value = 'low'; }
-  const sel = t.closest('[data-sel]'); if (sel) { sel.checked ? ui.pr.sel.add(sel.dataset.sel) : ui.pr.sel.delete(sel.dataset.sel); $('#pr-bulk').hidden = !ui.pr.sel.size; $('#pr-bulk').textContent = `Delete ${ui.pr.sel.size} selected`; return; }
-  const ed = t.closest('[data-edit]'); if (ed) { productDlg(prodMap().get(ed.dataset.edit)); return; }
-  const dl = t.closest('[data-del]'); if (dl && !dlg.contains(dl)) { deleteProducts([dl.dataset.del]); return; }
-  const rs = t.closest('[data-restore]'); if (rs) { const p = prodMap().get(rs.dataset.restore); save('products/' + p.id, productRecord({...p, stock: realStock(p), deleted: false}), 'Product restored'); return; }
-  const adj = t.closest('[data-adj]'); if (adj) { const inp = $(`[data-adjv="${CSS.escape(adj.dataset.adj)}"]`); const v = +inp.value; if (!v) { toast('Enter kilograms to add, or a minus number to remove.'); return; } const p = prodMap().get(adj.dataset.adj); const cur = realStock(p) ?? (p.stock || 0); save('products/' + p.id, productRecord({...p, stock: Math.round((cur + v) * 100) / 100}), `Stock is now ${num(cur + v)} kg`); return; }
-  const cu = t.closest('[data-cust]'); if (cu) { custDlg(cu.dataset.cust); return; }
-  const iq = t.closest('[data-inq]'); if (iq) { inqDlg(iq.dataset.inq); return; }
-});
-window.addEventListener('hashchange', () => setView(location.hash.slice(1)));
-let rz; new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(() => { if (ui.view === 'overview') rOverview(); }, 150); }).observe($('#rev-chart'));
+      /* ---------- events ---------- */
+      $('#period').onchange = rOverview;
+      $('#set-save').onclick = () => { const v = +$('#set-low').value; if (v < 0 || isNaN(v)) { toast('Enter a number of kilograms.'); return; } saveCfg({ ...S.cfg, lowKg: v }, 'Saved'); };
+      async function saveCfg(c, msg) { S.cfg = c; render(); if (S.cfgLoaded) await save('settings/app', { lowKg: c.lowKg, showSample: true }, msg); }
+      $$('[data-exp]').forEach((b) => b.onclick = () => copy(EXP[b.dataset.exp](), b.dataset.exp[0].toUpperCase() + b.dataset.exp.slice(1)));
+      $('#or-csv').onclick = () => copy(EXP.orders(), 'Orders');
+      $('#newOrder').onclick = () => orderDlg();
+      $('#newProd').onclick = () => productDlg();
+      $('#newCust').onclick = () => custDlg();
+      $('#newInq').onclick = () => inqDlg();
+      const deb = (fn) => { let t; return (e) => { clearTimeout(t); t = setTimeout(() => fn(e), 180); }; };
+      $('#or-q').oninput = deb((e) => { ui.or.q = e.target.value.trim(); ui.or.page = 0; rOrders(); });
+      $('#or-st').innerHTML += STATUSES.map((s) => `<option>${s}</option>`).join('');
+      $('#or-st').onchange = (e) => { ui.or.st = e.target.value; ui.or.page = 0; rOrders(); };
+      $('#or-ch').onchange = (e) => { ui.or.ch = e.target.value; ui.or.page = 0; rOrders(); };
+      $('#pr-q').oninput = deb((e) => { ui.pr.q = e.target.value.trim(); ui.pr.page = 0; rProducts(); });
+      $('#pr-seg').innerHTML += SEGS.map((s) => `<option>${s}</option>`).join('');
+      $('#pr-seg').onchange = (e) => { ui.pr.seg = e.target.value; ui.pr.page = 0; rProducts(); };
+      $('#pr-st').onchange = (e) => { ui.pr.st = e.target.value; ui.pr.page = 0; ui.pr.sel.clear(); rProducts(); };
+      $('#pr-all').onchange = (e) => { filteredProducts().slice(ui.pr.page * 50, (ui.pr.page + 1) * 50).forEach((p) => e.target.checked ? ui.pr.sel.add(p.id) : ui.pr.sel.delete(p.id)); rProducts(); };
+      $('#pr-bulk').onclick = () => deleteProducts([...ui.pr.sel]);
+      $('#in-q').oninput = deb((e) => { ui.inv.q = e.target.value.trim(); ui.inv.page = 0; rInventory(); });
+      $('#in-f').onchange = (e) => { ui.inv.f = e.target.value; ui.inv.page = 0; rInventory(); };
+      $('#cu-q').oninput = deb((e) => { ui.cu.q = e.target.value.trim(); ui.cu.page = 0; rCustomers(); });
+      $('#cu-t').onchange = (e) => { ui.cu.t = e.target.value; ui.cu.page = 0; rCustomers(); };
+      document.addEventListener('click', (e) => {
+        const t = e.target;
+        const ord = t.closest('[data-order]'); if (ord) { const o = orders().find((x) => x.id === ord.dataset.order); if (o) orderDlg(o); return; }
+        const go = t.closest('[data-go]'); if (go) { ui.or.st = go.dataset.go; $('#or-st').value = ui.or.st; }
+        const lo = t.closest('[data-low]'); if (lo) { ui.inv.f = 'low'; $('#in-f').value = 'low'; }
+        const sel = t.closest('[data-sel]'); if (sel) { sel.checked ? ui.pr.sel.add(sel.dataset.sel) : ui.pr.sel.delete(sel.dataset.sel); $('#pr-bulk').hidden = !ui.pr.sel.size; $('#pr-bulk').textContent = `Delete ${ui.pr.sel.size} selected`; return; }
+        const ed = t.closest('[data-edit]'); if (ed) { productDlg(prodMap().get(ed.dataset.edit)); return; }
+        const dl = t.closest('[data-del]'); if (dl && !dlg.contains(dl)) { deleteProducts([dl.dataset.del]); return; }
+        const rs = t.closest('[data-restore]'); if (rs) { const p = prodMap().get(rs.dataset.restore); save('products/' + p.id, productRecord({ ...p, stock: realStock(p), deleted: false }), 'Product restored'); return; }
+        const adj = t.closest('[data-adj]'); if (adj) { const inp = $(`[data-adjv="${CSS.escape(adj.dataset.adj)}"]`); const v = +inp.value; if (!v) { toast('Enter kilograms to add, or a minus number to remove.'); return; } const p = prodMap().get(adj.dataset.adj); const cur = realStock(p) ?? (p.stock || 0); save('products/' + p.id, productRecord({ ...p, stock: Math.round((cur + v) * 100) / 100 }), `Stock is now ${num(cur + v)} kg`); return; }
+        const cu = t.closest('[data-cust]'); if (cu) { custDlg(cu.dataset.cust); return; }
+        const iq = t.closest('[data-inq]'); if (iq) { inqDlg(iq.dataset.inq); return; }
+      });
+      window.addEventListener('hashchange', () => setView(location.hash.slice(1)));
+      let rz; new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(() => { if (ui.view === 'overview') rOverview(); }, 150); }).observe($('#rev-chart'));
 
-/* ---------- load ---------- */
-async function getJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error(url); return r.json(); }
-setView(location.hash.slice(1) || 'overview');
+      /* ---------- load ---------- */
+      async function getJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error(url); return r.json(); }
+      setView(location.hash.slice(1) || 'overview');
 
-function loadInto(d) {
-  S.base = d.catalog || [];
-  S.sample = {orders: [], customers: [], inquiries: [], stock: d.stock || {}};
-  S.P = new Map(Object.entries(d.productChanges || {}));
-  S.O = d.orders || []; S.C = d.customers || []; S.I = d.inquiries || [];
-  S.cfg = {lowKg: (d.settings && d.settings.lowKg) ?? 2, showSample: true}; S.cfgLoaded = true;
-  $('#prodlist').innerHTML = S.base.map((p) => `<option value="${esc(p.n)}">`).join('');
-  dirty = false; $('#dl').style.outline = ''; $('#dbstate').textContent = 'Loaded ' + S.base.length.toLocaleString() + ' products, ' + S.O.length + ' orders';
-  render();
-}
-function exportData() {
-  return {_about: 'All data for the Raees Fragrance admin. Edit in the app, click Download data.json, and replace this file. Records marked sample:1 are made-up examples.', settings: {lowKg: S.cfg.lowKg}, catalog: S.base, stock: S.sample.stock, productChanges: Object.fromEntries(S.P), orders: S.O, customers: S.C, inquiries: S.I};
-}
-$('#dl').onclick = () => {
-  const blob = new Blob([JSON.stringify(exportData())], {type: 'application/json'});
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'data.json'; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  dirty = false; $('#dl').style.outline = ''; $('#dbstate').textContent = 'Downloaded. Replace data.json in your project to keep it.';
-};
-$('#imp').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { loadInto(JSON.parse(await f.text())); toast('Opened ' + f.name); } catch (err) { toast('That file is not a valid data.json'); } e.target.value = ''; };
-window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
-fetch('data.json', {cache: 'no-store'}).then((r) => { if (!r.ok) throw 0; return r.json(); }).then(loadInto).catch(() => { $('#dbstate').textContent = 'Could not load data.json'; });
-}
-</script>
+      function loadInto(d) {
+        S.base = d.catalog || [];
+        S.sample = { orders: [], customers: [], inquiries: [], stock: d.stock || {} };
+        S.P = new Map(Object.entries(d.productChanges || {}));
+        S.O = d.orders || []; S.C = d.customers || []; S.I = d.inquiries || [];
+        S.cfg = { lowKg: (d.settings && d.settings.lowKg) ?? 2, showSample: true }; S.cfgLoaded = true;
+        $('#prodlist').innerHTML = S.base.map((p) => `<option value="${esc(p.n)}">`).join('');
+        dirty = false; $('#dl').style.outline = ''; $('#dbstate').textContent = 'Loaded ' + S.base.length.toLocaleString() + ' products, ' + S.O.length + ' orders';
+        render();
+      }
+      function exportData() {
+        return { _about: 'All data for the Raees Fragrance admin. Edit in the app, click Download data.json, and replace this file. Records marked sample:1 are made-up examples.', settings: { lowKg: S.cfg.lowKg }, catalog: S.base, stock: S.sample.stock, productChanges: Object.fromEntries(S.P), orders: S.O, customers: S.C, inquiries: S.I };
+      }
+      $('#dl').onclick = () => {
+        const blob = new Blob([JSON.stringify(exportData())], { type: 'application/json' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'data.json'; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        dirty = false; $('#dl').style.outline = ''; $('#dbstate').textContent = 'Downloaded. Replace data.json in your project to keep it.';
+      };
+      $('#imp').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { loadInto(JSON.parse(await f.text())); toast('Opened ' + f.name); } catch (err) { toast('That file is not a valid data.json'); } e.target.value = ''; };
+      window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+      fetch('data.json', { cache: 'no-store' }).then((r) => { if (!r.ok) throw 0; return r.json(); }).then(loadInto).catch(() => { $('#dbstate').textContent = 'Could not load data.json'; });
+    }
+  </script>
 </body>
+
 </html>
