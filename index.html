@@ -7,7 +7,7 @@
   <title>Raees Fragrance admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
-    href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <style>
     :root {
@@ -23,8 +23,8 @@
       --ok: light-dark(#1d7a4a, #5fcf8f);
       --warn: light-dark(#a35d00, #f0a845);
       --bad: light-dark(#b3261e, #ff7a70);
-      --serif: "Libre Caslon Text", Georgia, serif;
-      --sans: Inter, system-ui, sans-serif
+      --serif: "EB Garamond", Garamond, Georgia, serif;
+      --sans: var(--serif)
     }
 
     :root[data-theme=light] {
@@ -45,6 +45,8 @@
       background: var(--bg);
       color: var(--ink);
       font: 15px/1.5 var(--sans);
+      font-size-adjust: .46;
+      font-variant-numeric: lining-nums;
       overflow-x: clip
     }
 
