@@ -630,7 +630,12 @@
             <p class="sub">Online store, wholesale and sample kits</p>
             <div id="ov-ch"></div>
           </div>
-          <div class="card" style="grid-column:1/-1">
+          <div class="card">
+            <h2>Sales by country</h2>
+            <p class="sub">Revenue in the period</p>
+            <div id="ov-cty"></div>
+          </div>
+          <div class="card">
             <h2>Orders by status</h2>
             <p class="sub">All orders placed in the period</p>
             <div id="ov-st"></div>
@@ -1111,11 +1116,12 @@
         else $('#rev-sub').textContent = 'Daily revenue from paid, shipped and delivered orders';
         drawBars($('#rev-chart'), series, days > 90 ? 'month' : days > 30 ? 'week' : 'day');
         // top products
-        const tp = new Map(), ch = new Map(), st = new Map();
-        inP.forEach((o) => { st.set(o.status, (st.get(o.status) || 0) + 1); if (!counted(o)) return; o.items.forEach((i) => tp.set(i.n, (tp.get(i.n) || 0) + i.qty * i.price)); ch.set(o.channel, (ch.get(o.channel) || 0) + (+o.total || 0)); });
+        const tp = new Map(), ch = new Map(), cty = new Map(), st = new Map();
+        inP.forEach((o) => { st.set(o.status, (st.get(o.status) || 0) + 1); if (!counted(o)) return; o.items.forEach((i) => tp.set(i.n, (tp.get(i.n) || 0) + i.qty * i.price)); ch.set(o.channel, (ch.get(o.channel) || 0) + (+o.total || 0)); cty.set(o.country || 'Unknown', (cty.get(o.country || 'Unknown') || 0) + (+o.total || 0)); });
         const top = (m, n) => [...m].sort((a, b) => b[1] - a[1]).slice(0, n);
         $('#ov-top').innerHTML = bars(top(tp, 8));
         $('#ov-ch').innerHTML = bars(top(ch, 5).map(([k, v]) => [k, v, R ? Math.round(v / R * 100) + '%' : '']));
+        $('#ov-cty').innerHTML = bars(top(cty, 8));
         $('#ov-st').innerHTML = bars(STATUSES.filter((s) => st.get(s)).map((s) => [s, st.get(s)]), (v) => v.toLocaleString());
         const toShip = all.filter((o) => o.status === 'Paid' || o.status === 'Pending');
         const lowP = prods().filter((p) => !p.deleted && p.stock != null && p.stock <= S.cfg.lowKg).sort((a, b) => a.stock - b.stock);
