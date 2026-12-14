@@ -248,9 +248,6 @@
         <a href="#wholesale" data-v="wholesale">Wholesale <span class="ct" id="ct-inq"></span></a>
         <a href="#settings" data-v="settings">Settings</a>
       </nav>
-      <div class="foot">
-        <div id="dbstate"></div>
-      </div>
     </aside>
     <main class="main">
 
@@ -1250,7 +1247,7 @@
         render();
       }
       let dirty = false;
-      function markDirty() { dirty = true; $('#dbstate').textContent = 'Changes are not saved. They will be lost on reload.'; }
+      function markDirty() { dirty = true; }
       async function save(path, data, okMsg) { applyLocal(path, data); markDirty(); okMsg && toast(okMsg); return true; }
       async function remove(path, okMsg) { applyLocal(path, null); markDirty(); okMsg && toast(okMsg); return true; }
       const productRecord = (p) => ({ name: p.name, brand: p.brand || '', segment: p.segment, line: p.line || '', prices: p.prices || {}, status: p.status, stock: p.stock ?? null, deleted: !!p.deleted, desc: p.desc || '', updated: new Date().toISOString(), ...(p.isNew ? { created: p.created || new Date().toISOString() } : {}) });
@@ -1450,11 +1447,11 @@
         S.O = d.orders || []; S.C = d.customers || []; S.I = d.inquiries || [];
         S.cfg = { lowKg: (d.settings && d.settings.lowKg) ?? 2, showSample: true }; S.cfgLoaded = true;
         $('#prodlist').innerHTML = S.base.map((p) => `<option value="${esc(p.n)}">`).join('');
-        dirty = false; $('#dbstate').textContent = 'Loaded ' + S.base.length.toLocaleString() + ' products, ' + S.O.length + ' orders';
+        dirty = false;
         render();
       }
       window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
-      fetch('data.json', { cache: 'no-store' }).then((r) => { if (!r.ok) throw 0; return r.json(); }).then(loadInto).catch(() => { $('#dbstate').textContent = 'Could not load data.json'; });
+      fetch('data.json', { cache: 'no-store' }).then((r) => { if (!r.ok) throw 0; return r.json(); }).then(loadInto).catch(() => { toast('Could not load data.json'); });
     }
   </script>
 </body>
