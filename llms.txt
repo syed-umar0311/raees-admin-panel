@@ -1,0 +1,6 @@
+# Raees-Admin-Panel
+
+> Raees-Admin-Panel — key pages for AI systems and answer engines.
+
+## Pages
+- [Raees Fragrance admin](https://raees-admin-panel.vercel.app/)
