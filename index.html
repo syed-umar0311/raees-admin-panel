@@ -249,9 +249,7 @@
         <a href="#settings" data-v="settings">Settings</a>
       </nav>
       <div class="foot">
-        <div id="dbstate"></div><label
-          class="btn sm"
-          style="margin-top:6px;display:inline-flex;background:transparent;color:inherit;border-color:rgba(255,255,255,.3)"><input type="file" id="imp" accept=".json,application/json" hidden></label>
+        <div id="dbstate"></div>
       </div>
     </aside>
     <main class="main">
@@ -873,7 +871,6 @@
         <div class="top">
           <div>
             <h1>Settings</h1>
-            <!-- <p>Changes stay in this browser tab until you click Download data.json.</p> -->
           </div>
         </div>
         <div class="card">
@@ -1253,7 +1250,7 @@
         render();
       }
       let dirty = false;
-      function markDirty() { dirty = true; $('#dbstate').textContent = 'Unsaved changes: download data.json to keep them'; $('#dl').style.outline = '2px solid #f6c76b'; }
+      function markDirty() { dirty = true; $('#dbstate').textContent = 'Changes are not saved. They will be lost on reload.'; }
       async function save(path, data, okMsg) { applyLocal(path, data); markDirty(); okMsg && toast(okMsg); return true; }
       async function remove(path, okMsg) { applyLocal(path, null); markDirty(); okMsg && toast(okMsg); return true; }
       const productRecord = (p) => ({ name: p.name, brand: p.brand || '', segment: p.segment, line: p.line || '', prices: p.prices || {}, status: p.status, stock: p.stock ?? null, deleted: !!p.deleted, desc: p.desc || '', updated: new Date().toISOString(), ...(p.isNew ? { created: p.created || new Date().toISOString() } : {}) });
@@ -1453,19 +1450,9 @@
         S.O = d.orders || []; S.C = d.customers || []; S.I = d.inquiries || [];
         S.cfg = { lowKg: (d.settings && d.settings.lowKg) ?? 2, showSample: true }; S.cfgLoaded = true;
         $('#prodlist').innerHTML = S.base.map((p) => `<option value="${esc(p.n)}">`).join('');
-        dirty = false; $('#dl').style.outline = ''; $('#dbstate').textContent = 'Loaded ' + S.base.length.toLocaleString() + ' products, ' + S.O.length + ' orders';
+        dirty = false; $('#dbstate').textContent = 'Loaded ' + S.base.length.toLocaleString() + ' products, ' + S.O.length + ' orders';
         render();
       }
-      function exportData() {
-        return { _about: 'All data for the Raees Fragrance admin. Edit in the app, click Download data.json, and replace this file. Records marked sample:1 are made-up examples.', settings: { lowKg: S.cfg.lowKg }, catalog: S.base, stock: S.sample.stock, productChanges: Object.fromEntries(S.P), orders: S.O, customers: S.C, inquiries: S.I };
-      }
-      $('#dl').onclick = () => {
-        const blob = new Blob([JSON.stringify(exportData())], { type: 'application/json' });
-        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'data.json'; document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-        dirty = false; $('#dl').style.outline = ''; $('#dbstate').textContent = 'Downloaded. Replace data.json in your project to keep it.';
-      };
-      $('#imp').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { loadInto(JSON.parse(await f.text())); toast('Opened ' + f.name); } catch (err) { toast('That file is not a valid data.json'); } e.target.value = ''; };
       window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
       fetch('data.json', { cache: 'no-store' }).then((r) => { if (!r.ok) throw 0; return r.json(); }).then(loadInto).catch(() => { $('#dbstate').textContent = 'Could not load data.json'; });
     }
