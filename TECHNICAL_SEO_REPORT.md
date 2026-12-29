@@ -1,10 +1,15 @@
 # Technical SEO Report (auto-generated)
 
+## Private site
+
+This site looks private: the homepage title ("Raees Fragrance admin") looks like a private admin/app screen.
+AI crawler access, sitemap and llms.txt were NOT added. If this is an internal tool,
+keep it out of search instead: add `<meta name="robots" content="noindex">`,
+`Disallow: /` in robots.txt, or password/deployment protection.
+
 ## What this run changed
 
-- `sitemap.xml`: sitemap with 1 URLs
-- `robots.txt`: allowed 13 AI crawlers
-- https://raees-admin-panel.vercel.app/: canonical
+- `robots.txt`: removed the AI-crawler rules an earlier run added
 
 ## AI Rendering & Content Accessibility (AEO Parameter 8)
 
@@ -28,7 +33,7 @@ static generation, or pre-rendering) — no robots.txt or sitemap change can fix
 
 | URL | HTTPS | Notes |
 |---|---|---|
-| https://raees-admin-panel.vercel.app/ | ✅ | had no canonical tag |
+| https://raees-admin-panel.vercel.app/ | ✅ | — |
 
 ## What to expect in the next audit
 
